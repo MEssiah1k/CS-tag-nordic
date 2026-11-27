@@ -1,0 +1,11 @@
+{
+  "run": 1009,
+  "offset_mhz": 2,
+  "channels": 20,
+  "execution_pass": true,
+  "validation_errors": [],
+  "distance": {
+    "available": false,
+    "reason": "heterofrequency_not_a_ranging_measurement"
+  }
+}

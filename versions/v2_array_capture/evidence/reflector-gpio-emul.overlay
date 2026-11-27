@@ -1,0 +1,17 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    simulated_cs_gpio: simulated-cs-gpio {
+        compatible = "zephyr,gpio-emul";
+        gpio-controller;
+        #gpio-cells = <2>;
+        ngpios = <2>;
+    };
+
+    cs_antenna_switch: cs-antenna-config {
+        compatible = "nordic,bt-cs-antenna-switch";
+        status = "okay";
+        multiplexing-mode = <1>;
+        ant-gpios = <&simulated_cs_gpio 0 GPIO_ACTIVE_HIGH>;
+    };
+};

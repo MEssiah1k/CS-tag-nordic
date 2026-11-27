@@ -1,0 +1,198 @@
+[
+  {
+    "run": 1001,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 1.1453998210435143,
+      "phase_rmse_rad": 0.04005211382111389,
+      "r_squared": 0.9934139572580486,
+      "slope_rad_per_hz": -4.801161026156794e-08,
+      "accepted_channels": 34,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": [
+        19
+      ]
+    }
+  },
+  {
+    "run": 1002,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.824355185296082,
+      "phase_rmse_rad": 0.055458067395875096,
+      "r_squared": 0.9753684952462074,
+      "slope_rad_per_hz": -3.4554414228456994e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1003,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.7062172394529406,
+      "phase_rmse_rad": 0.07115572833958068,
+      "r_squared": 0.9477859982164956,
+      "slope_rad_per_hz": -2.9602437714478088e-08,
+      "accepted_channels": 34,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": [
+        18
+      ]
+    }
+  },
+  {
+    "run": 1004,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.8987487746509543,
+      "phase_rmse_rad": 0.0582087764448555,
+      "r_squared": 0.977129587985846,
+      "slope_rad_per_hz": -3.7672762906747525e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1005,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.8411040176931865,
+      "phase_rmse_rad": 0.06270544774469172,
+      "r_squared": 0.969920623383704,
+      "slope_rad_per_hz": -3.5256473368516484e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1006,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.7999031726185467,
+      "phase_rmse_rad": 0.0623339211370232,
+      "r_squared": 0.9672264324931362,
+      "slope_rad_per_hz": -3.352946164751876e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1007,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.9133180617063409,
+      "phase_rmse_rad": 0.05938486399676353,
+      "r_squared": 0.9775973277980483,
+      "slope_rad_per_hz": -3.828346226171587e-08,
+      "accepted_channels": 34,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": [
+        20
+      ]
+    }
+  },
+  {
+    "run": 1008,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.8379597163574228,
+      "phase_rmse_rad": 0.07550311082553675,
+      "r_squared": 0.9566625180728889,
+      "slope_rad_per_hz": -3.512467400247496e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1009,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.855492991712141,
+      "phase_rmse_rad": 0.05243214835488985,
+      "r_squared": 0.9794706441005854,
+      "slope_rad_per_hz": -3.585961455988884e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  },
+  {
+    "run": 1010,
+    "offset_mhz": 0,
+    "channels": 35,
+    "execution_pass": true,
+    "validation_errors": [],
+    "distance": {
+      "available": true,
+      "signed_distance_m": 0.9349982339923981,
+      "phase_rmse_rad": 0.043608090596861646,
+      "r_squared": 0.988007920645541,
+      "slope_rad_per_hz": -3.9192227884931624e-08,
+      "accepted_channels": 35,
+      "span_mhz": 34.0,
+      "accuracy_verified": false,
+      "warning": "Experimental PBR fit; no ground truth or calibration.",
+      "rejected_step_indices": []
+    }
+  }
+]

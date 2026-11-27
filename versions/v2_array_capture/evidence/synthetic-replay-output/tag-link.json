@@ -1,0 +1,44 @@
+{
+  "round_id": 1,
+  "tag_state": "unknown",
+  "execution_pass": true,
+  "evidence_status": "pending_rf_validation",
+  "directions": {
+    "B_to_A": {
+      "receiver": "initiator",
+      "paths": {
+        "1": {
+          "expected_points": 17,
+          "ordinary_points": 17,
+          "usable_points": 17,
+          "median_iq_magnitude": 124.00403219250575
+        },
+        "2": {
+          "expected_points": 17,
+          "ordinary_points": 17,
+          "usable_points": 17,
+          "median_iq_magnitude": 134.01492454200763
+        }
+      }
+    },
+    "A_to_B": {
+      "receiver": "reflector",
+      "paths": {
+        "1": {
+          "expected_points": 17,
+          "ordinary_points": 17,
+          "usable_points": 17,
+          "median_iq_magnitude": 224.0022321317357
+        },
+        "2": {
+          "expected_points": 17,
+          "ordinary_points": 17,
+          "usable_points": 16,
+          "median_iq_magnitude": 234.00854685246009
+        }
+      }
+    }
+  },
+  "reference_reflector_antenna": 1,
+  "usable_reference_pairs": 17
+}

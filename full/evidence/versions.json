@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "ncs_version": "v3.1.0",
+  "sdk_nrf_commit": "6c6e5b32496eb7203f4c52ae9b3575949eab522e",
+  "zephyr_commit": "1612683d4010b571be79f21d86edf683aac37679",
+  "board": "nrf54l15dk/nrf54l15/cpuapp",
+  "controller": "Nordic SoftDevice Controller",
+  "toolchain": "b8b84efebd",
+  "default_ports": {
+    "initiator": "COM12",
+    "reflector": "COM10"
+  },
+  "source_sha256": "bb099b2c58c2f66cb6d998ade674e957adcb6bc8b2689b6746b3fc04a6e1260e",
+  "firmware_sha256": "7954f6ecf1a494318f7a9851f01181579ff3b7c37cfc7f02a05300fb197337bb",
+  "final_board_state": "same full firmware; roles COM12 initiator, COM10 reflector; idle"
+}

@@ -1,0 +1,1166 @@
+{
+  "config": {
+    "run": 1002,
+    "role": 0,
+    "offset": 0,
+    "channels": 35,
+    "prefix": 3,
+    "nonce": 4660,
+    "events": 1,
+    "bytes": 444,
+    "overflow": 0
+  },
+  "results": [
+    {
+      "run": 1002,
+      "event": 0,
+      "steps": 38,
+      "proc": 0,
+      "sub": 0,
+      "proc_abort": 0,
+      "sub_abort": 0,
+      "abort_step": 255,
+      "n_ap": 1,
+      "freq_comp_raw": 32350,
+      "ref_power": -41,
+      "procedure_counter": 0,
+      "proc_reason": "NONE",
+      "sub_reason": "NONE"
+    }
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "mode": 0,
+      "channel": 40,
+      "nominal_mhz": 2442,
+      "length": 5,
+      "hex": "00c5015e7e",
+      "tones": [],
+      "mode0": {
+        "aa": 0,
+        "bit_errors": 0,
+        "rssi": -59,
+        "antenna": 1,
+        "freq_offset_raw": 32350
+      }
+    },
+    {
+      "index": 1,
+      "mode": 0,
+      "channel": 41,
+      "nominal_mhz": 2443,
+      "length": 5,
+      "hex": "00c501777e",
+      "tones": [],
+      "mode0": {
+        "aa": 0,
+        "bit_errors": 0,
+        "rssi": -59,
+        "antenna": 1,
+        "freq_offset_raw": 32375
+      }
+    },
+    {
+      "index": 2,
+      "mode": 0,
+      "channel": 42,
+      "nominal_mhz": 2444,
+      "length": 5,
+      "hex": "00c501707e",
+      "tones": [],
+      "mode0": {
+        "aa": 0,
+        "bit_errors": 0,
+        "rssi": -59,
+        "antenna": 1,
+        "freq_offset_raw": 32368
+      }
+    },
+    {
+      "index": 3,
+      "mode": 2,
+      "channel": 40,
+      "nominal_mhz": 2442,
+      "length": 9,
+      "hex": "00d78f0500d78f0520",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "d78f05",
+          "i": -41,
+          "q": 88,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "d78f05",
+          "i": -41,
+          "q": 88,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "mode": 2,
+      "channel": 41,
+      "nominal_mhz": 2443,
+      "length": 9,
+      "hex": "00ab0ffd00ab0ffd20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "ab0ffd",
+          "i": -85,
+          "q": -48,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "ab0ffd",
+          "i": -85,
+          "q": -48,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "mode": 2,
+      "channel": 42,
+      "nominal_mhz": 2444,
+      "length": 9,
+      "hex": "002fb0fa0001c0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "2fb0fa",
+          "i": 47,
+          "q": -85,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "01c0ff",
+          "i": 1,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "mode": 2,
+      "channel": 43,
+      "nominal_mhz": 2445,
+      "length": 9,
+      "hex": "0055c0020000300012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "55c002",
+          "i": 85,
+          "q": 44,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "003000",
+          "i": 0,
+          "q": 3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "mode": 2,
+      "channel": 44,
+      "nominal_mhz": 2446,
+      "length": 9,
+      "hex": "00d37f0500d46f0520",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "d37f05",
+          "i": -45,
+          "q": 87,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "d46f05",
+          "i": -44,
+          "q": 86,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "mode": 2,
+      "channel": 45,
+      "nominal_mhz": 2447,
+      "length": 9,
+      "hex": "00a79ffd00a5effd20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "a79ffd",
+          "i": -89,
+          "q": -39,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "a5effd",
+          "i": -91,
+          "q": -34,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "mode": 2,
+      "channel": 46,
+      "nominal_mhz": 2448,
+      "length": 9,
+      "hex": "001630fa00ffcfff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "1630fa",
+          "i": 22,
+          "q": -93,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "ffcfff",
+          "i": -1,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "mode": 2,
+      "channel": 47,
+      "nominal_mhz": 2449,
+      "length": 9,
+      "hex": "005e0001005fd00020",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "5e0001",
+          "i": 94,
+          "q": 16,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "5fd000",
+          "i": 95,
+          "q": 13,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "mode": 2,
+      "channel": 48,
+      "nominal_mhz": 2450,
+      "length": 9,
+      "hex": "0002f0050003f00520",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "02f005",
+          "i": 2,
+          "q": 95,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "03f005",
+          "i": 3,
+          "q": 95,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "mode": 2,
+      "channel": 49,
+      "nominal_mhz": 2451,
+      "length": 9,
+      "hex": "00a45f0100a47f0120",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "a45f01",
+          "i": -92,
+          "q": 21,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "a47f01",
+          "i": -92,
+          "q": 23,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "mode": 2,
+      "channel": 50,
+      "nominal_mhz": 2452,
+      "length": 9,
+      "hex": "00d9bffa00d8bffa20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "d9bffa",
+          "i": -39,
+          "q": -85,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "d8bffa",
+          "i": -40,
+          "q": -85,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "mode": 2,
+      "channel": 51,
+      "nominal_mhz": 2453,
+      "length": 9,
+      "hex": "004a80fc0003e0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "4a80fc",
+          "i": 74,
+          "q": -56,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "03e0ff",
+          "i": 3,
+          "q": -2,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "mode": 2,
+      "channel": 52,
+      "nominal_mhz": 2454,
+      "length": 9,
+      "hex": "0048700300fddfff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "487003",
+          "i": 72,
+          "q": 55,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fddfff",
+          "i": -3,
+          "q": -3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "mode": 2,
+      "channel": 53,
+      "nominal_mhz": 2455,
+      "length": 9,
+      "hex": "005840010002d0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "584001",
+          "i": 88,
+          "q": 20,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "02d0ff",
+          "i": 2,
+          "q": -3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "mode": 2,
+      "channel": 54,
+      "nominal_mhz": 2456,
+      "length": 9,
+      "hex": "00f49f0500fcffff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "f49f05",
+          "i": -12,
+          "q": 89,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fcffff",
+          "i": -4,
+          "q": -1,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "mode": 2,
+      "channel": 55,
+      "nominal_mhz": 2457,
+      "length": 9,
+      "hex": "00a51f0000a62f0020",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "a51f00",
+          "i": -91,
+          "q": 1,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "a62f00",
+          "i": -90,
+          "q": 2,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "mode": 2,
+      "channel": 56,
+      "nominal_mhz": 2458,
+      "length": 9,
+      "hex": "00ed8ffa00ee7ffa20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "ed8ffa",
+          "i": -19,
+          "q": -88,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "ee7ffa",
+          "i": -18,
+          "q": -89,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "mode": 2,
+      "channel": 57,
+      "nominal_mhz": 2459,
+      "length": 9,
+      "hex": "0054e0fd005400fe20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "54e0fd",
+          "i": 84,
+          "q": -34,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "5400fe",
+          "i": 84,
+          "q": -32,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "mode": 2,
+      "channel": 58,
+      "nominal_mhz": 2460,
+      "length": 9,
+      "hex": "002ec0040030c00420",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "2ec004",
+          "i": 46,
+          "q": 76,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "30c004",
+          "i": 48,
+          "q": 76,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "mode": 2,
+      "channel": 59,
+      "nominal_mhz": 2461,
+      "length": 9,
+      "hex": "00bfff0300fe3f0012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "bfff03",
+          "i": -65,
+          "q": 63,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fe3f00",
+          "i": -2,
+          "q": 3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "mode": 2,
+      "channel": 60,
+      "nominal_mhz": 2462,
+      "length": 9,
+      "hex": "00af4ffd00ae6ffd20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "af4ffd",
+          "i": -81,
+          "q": -44,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "ae6ffd",
+          "i": -82,
+          "q": -42,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "mode": 2,
+      "channel": 61,
+      "nominal_mhz": 2463,
+      "length": 9,
+      "hex": "001b70fa00fd2f0012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "1b70fa",
+          "i": 27,
+          "q": -89,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fd2f00",
+          "i": -3,
+          "q": 2,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "mode": 2,
+      "channel": 62,
+      "nominal_mhz": 2464,
+      "length": 9,
+      "hex": "005df0ff00fcffff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "5df0ff",
+          "i": 93,
+          "q": -1,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fcffff",
+          "i": -4,
+          "q": -1,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "mode": 2,
+      "channel": 63,
+      "nominal_mhz": 2465,
+      "length": 9,
+      "hex": "0020900500fc0f0012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "209005",
+          "i": 32,
+          "q": 89,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fc0f00",
+          "i": -4,
+          "q": 0,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "mode": 2,
+      "channel": 64,
+      "nominal_mhz": 2466,
+      "length": 9,
+      "hex": "00b8ff0300fecfff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "b8ff03",
+          "i": -72,
+          "q": 63,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "fecfff",
+          "i": -2,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "mode": 2,
+      "channel": 65,
+      "nominal_mhz": 2467,
+      "length": 9,
+      "hex": "00ac1ffd0001300012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "ac1ffd",
+          "i": -84,
+          "q": -47,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "013000",
+          "i": 1,
+          "q": 3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "mode": 2,
+      "channel": 66,
+      "nominal_mhz": 2468,
+      "length": 9,
+      "hex": "000af0f90000c0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "0af0f9",
+          "i": 10,
+          "q": -97,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "00c0ff",
+          "i": 0,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "mode": 2,
+      "channel": 67,
+      "nominal_mhz": 2469,
+      "length": 9,
+      "hex": "0059a0fd005980fd20",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "59a0fd",
+          "i": 89,
+          "q": -38,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "5980fd",
+          "i": 89,
+          "q": -40,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "mode": 2,
+      "channel": 68,
+      "nominal_mhz": 2470,
+      "length": 9,
+      "hex": "004a10040002c0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "4a1004",
+          "i": 74,
+          "q": 65,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "02c0ff",
+          "i": 2,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "mode": 2,
+      "channel": 69,
+      "nominal_mhz": 2471,
+      "length": 9,
+      "hex": "00e90f060001c0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "e90f06",
+          "i": -23,
+          "q": 96,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "01c0ff",
+          "i": 1,
+          "q": -4,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "mode": 2,
+      "channel": 70,
+      "nominal_mhz": 2472,
+      "length": 9,
+      "hex": "00e40ffa0003e0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "e40ffa",
+          "i": -28,
+          "q": -96,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "03e0ff",
+          "i": 3,
+          "q": -2,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "mode": 2,
+      "channel": 71,
+      "nominal_mhz": 2473,
+      "length": 9,
+      "hex": "005040fc0002d0ff12",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "5040fc",
+          "i": 80,
+          "q": -60,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "02d0ff",
+          "i": 2,
+          "q": -3,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "mode": 2,
+      "channel": 72,
+      "nominal_mhz": 2474,
+      "length": 9,
+      "hex": "005630030059e00220",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "563003",
+          "i": 86,
+          "q": 51,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "59e002",
+          "i": 89,
+          "q": 46,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "mode": 2,
+      "channel": 73,
+      "nominal_mhz": 2475,
+      "length": 9,
+      "hex": "00ec2f0600ee3f0620",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "ec2f06",
+          "i": -20,
+          "q": 98,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "ee3f06",
+          "i": -18,
+          "q": 99,
+          "quality": 0,
+          "extension": 2,
+          "quality_ok": 1
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "mode": 2,
+      "channel": 74,
+      "nominal_mhz": 2476,
+      "length": 9,
+      "hex": "009d7f010002200012",
+      "tones": [
+        {
+          "slot": 0,
+          "permutation": 0,
+          "pct": "9d7f01",
+          "i": -99,
+          "q": 23,
+          "quality": 0,
+          "extension": 0,
+          "quality_ok": 1
+        },
+        {
+          "slot": 1,
+          "permutation": 0,
+          "pct": "022000",
+          "i": 2,
+          "q": 2,
+          "quality": 2,
+          "extension": 1,
+          "quality_ok": 0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "run": 1002,
+    "steps": 38,
+    "mode0": 3,
+    "mode2": 35,
+    "empty": 0,
+    "malformed": 0,
+    "overflow": 0
+  },
+  "operations": {
+    "START_RETURN": [
+      {
+        "run": 1002,
+        "err": 0
+      }
+    ],
+    "WAIT_RESULT": [
+      {
+        "run": 1002,
+        "err": 0
+      }
+    ],
+    "STOP_RETURN": [
+      {
+        "run": 1002,
+        "err": 0
+      }
+    ],
+    "WAIT_END": [
+      {
+        "run": 1002,
+        "err": 0
+      }
+    ]
+  }
+}

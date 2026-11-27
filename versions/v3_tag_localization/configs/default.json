@@ -1,0 +1,10 @@
+{
+  "offset_mhz": 1,
+  "channels": 20,
+  "prefix": 3,
+  "nonce": 4660,
+  "antenna": "A1_B2",
+  "tag_shift_hz": 1000000,
+  "timing_us": {"t_ip1": 145, "t_ip2": 145, "t_fcs": 150, "t_pm": 40, "t_sw": 2, "subevent": 24000}
+}
+

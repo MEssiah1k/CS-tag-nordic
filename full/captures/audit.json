@@ -1,0 +1,31 @@
+{
+  "paired_runs": 23,
+  "all_passed": true,
+  "totals": {
+    "procedures": 46,
+    "steps": 1358,
+    "raw_bytes": 15606,
+    "tone_records": 2440,
+    "quality_0": 1322,
+    "quality_2": 1113,
+    "quality_1": 5
+  },
+  "distance_statistics": {
+    "20": {
+      "n": 4,
+      "minimum_m": 0.6197158995045601,
+      "maximum_m": 0.7670598286641366,
+      "mean_m": 0.7138563200655753,
+      "sample_stdev_m": 0.06748370441473402,
+      "accuracy_verified": false
+    },
+    "35": {
+      "n": 10,
+      "minimum_m": 0.7062172394529406,
+      "maximum_m": 1.1453998210435143,
+      "mean_m": 0.8757497214523527,
+      "sample_stdev_m": 0.11466666823091651,
+      "accuracy_verified": false
+    }
+  }
+}

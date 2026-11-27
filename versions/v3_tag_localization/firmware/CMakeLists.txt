@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20.0)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(cs_tag_array)
+zephyr_get(CS_ROLE)
+zephyr_get(CS_T_SW)
+if(NOT CS_ROLE MATCHES "^[01]$" OR NOT CS_T_SW MATCHES "^(1|2|4|10)$")
+  message(FATAL_ERROR "Set CS_ROLE to 0 or 1 and CS_T_SW to 1, 2, 4 or 10")
+endif()
+target_compile_definitions(app PRIVATE CS_ROLE=${CS_ROLE} CS_T_SW=${CS_T_SW})
+target_sources(app PRIVATE src/main.c)
+

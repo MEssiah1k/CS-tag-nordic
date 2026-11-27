@@ -1,0 +1,396 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * NCS v3.1.0 public CS Test API experiment.
+ * Configuration derived from Zephyr's channel_sounding/cs_test samples.
+ * Raw results are owned by this application before the callback returns.
+ */
+#include <zephyr/kernel.h>
+#include <zephyr/bluetooth/bluetooth.h>
+#include <zephyr/bluetooth/cs.h>
+#include <zephyr/console/console.h>
+#include <zephyr/sys/crc.h>
+#include <zephyr/sys/byteorder.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+
+#define N_AP 2
+#define SUBEVENT_US 24000
+#define T_PM_US 40
+#define MAX_CHANNELS 35
+#define MAX_EVENTS 8
+#define RAW_CAPACITY 4096
+BUILD_ASSERT(CONFIG_BT_CTLR_SDC_CS_MAX_ANTENNA_PATHS == N_AP);
+BUILD_ASSERT(CONFIG_BT_CTLR_SDC_CS_NUM_ANTENNAS == 1 + CS_ROLE);
+BUILD_ASSERT(RAW_CAPACITY >= 3 * 8 + MAX_CHANNELS * (4 + 4 * (N_AP + 1)));
+static const uint8_t role = CS_ROLE;
+static uint8_t count = 20, prefix = 3;
+static int offset = CS_ROLE;
+static uint16_t nonce = 0x1234;
+static uint8_t channels[MAX_CHANNELS];
+static unsigned int run_id;
+static bool active, saved, recover;
+static uint8_t saved_role, saved_count, saved_prefix;
+static int saved_offset;
+static uint16_t saved_nonce;
+static uint8_t raw[RAW_CAPACITY];
+static unsigned int used, events, overflow, step_index, n0, n2, empty, malformed;
+static struct {
+	struct bt_conn_le_cs_subevent_result result;
+	unsigned int start, length;
+} capture[MAX_EVENTS];
+K_SEM_DEFINE(results, 0, 1);
+K_SEM_DEFINE(ended, 0, 1);
+
+static bool make_channels(uint8_t r, int k, unsigned int n, unsigned int common)
+{
+	if (n < 15 || n > MAX_CHANNELS || common < 3 || common > n ||
+	    k < -78 || k > 78 || (!r && k != 0)) {
+		return false;
+	}
+	for (unsigned int j = 0; j < n; j++) {
+		int c = 40 + j + ((r && j >= common) ? k : 0);
+		if (c < 2 || c > 76 || (c >= 23 && c <= 25)) {
+			return false;
+		}
+	}
+	for (unsigned int j = 0; j < n; j++) {
+		channels[j] = 40 + j + ((r && j >= common) ? k : 0);
+	}
+	return true;
+}
+
+static void show(void)
+{
+	printk("CONFIG role=%u offset=%d channels=%u prefix=%u nonce=%u "
+	       "mode0=3 main=2 sub=255 n_ap=2 antenna=A1_B2 local_antennas=%u phy=1 "
+	       "t_ip1=145 t_ip2=145 t_fcs=150 t_pm=%u t_sw=%u "
+	       "subevent_us=%u override=33 no_acl=1\n",
+	       role, offset, count, prefix, nonce, role + 1, T_PM_US, CS_T_SW, SUBEVENT_US);
+	printk("CHANNELS");
+	for (unsigned int j = 0; j < count; j++) {
+		printk(" %u", channels[j]);
+	}
+	printk("\n");
+}
+
+static void result_cb(struct bt_conn_le_cs_subevent_result *r)
+{
+	if (!active) {
+		return;
+	}
+	unsigned int length = r->step_data_buf ? r->step_data_buf->len : 0;
+	if (events >= MAX_EVENTS || length > RAW_CAPACITY - used) {
+		overflow++;
+	} else {
+		capture[events].result.header = r->header;
+		capture[events].result.step_data_buf = NULL;
+		capture[events].start = used;
+		capture[events].length = length;
+		if (length) {
+			memcpy(raw + used, r->step_data_buf->data, length);
+		}
+		used += length;
+		events++;
+	}
+	if (r->header.procedure_done_status != BT_CONN_LE_CS_PROCEDURE_INCOMPLETE) {
+		k_sem_give(&results);
+	}
+}
+
+static void end_cb(void)
+{
+	k_sem_give(&ended);
+}
+
+static const char *proc_reason(unsigned int reason)
+{
+	switch (reason) {
+	case BT_CONN_LE_CS_PROCEDURE_NOT_ABORTED: return "NONE";
+	case BT_CONN_LE_CS_PROCEDURE_ABORT_REQUESTED: return "REQUESTED";
+	case BT_CONN_LE_CS_PROCEDURE_ABORT_TOO_FEW_CHANNELS: return "TOO_FEW_CHANNELS";
+	case BT_CONN_LE_CS_PROCEDURE_ABORT_CHMAP_INSTANT_PASSED: return "CHMAP_INSTANT_PASSED";
+	default: return "UNSPECIFIED_OR_UNKNOWN";
+	}
+}
+
+static const char *sub_reason(unsigned int reason)
+{
+	switch (reason) {
+	case BT_CONN_LE_CS_SUBEVENT_NOT_ABORTED: return "NONE";
+	case BT_CONN_LE_CS_SUBEVENT_ABORT_REQUESTED: return "REQUESTED";
+	case BT_CONN_LE_CS_SUBEVENT_ABORT_NO_CS_SYNC: return "NO_CS_SYNC";
+	case BT_CONN_LE_CS_SUBEVENT_ABORT_SCHED_CONFLICT: return "SCHED_CONFLICT";
+	default: return "UNSPECIFIED_OR_UNKNOWN";
+	}
+}
+
+static void hex(const uint8_t *data, unsigned int length)
+{
+	for (unsigned int j = 0; j < length; j++) {
+		printk("%02x", data[j]);
+	}
+}
+
+static bool step_cb(struct bt_le_cs_subevent_step *s, void *unused)
+{
+	unsigned int n_ap = *(const uint8_t *)unused;
+	unsigned int index = step_index++;
+	printk("STEP run=%u index=%u mode=%u channel=%u nominal_mhz=%u len=%u hex=",
+	       run_id, index, s->mode, s->channel, 2402U + s->channel, s->data_len);
+	hex(s->data, s->data_len);
+	printk("\n");
+	n0 += s->mode == 0;
+	n2 += s->mode == 2;
+	empty += s->data_len == 0;
+	if (!s->data_len) {
+		return true;
+	}
+	if (s->mode == 0) {
+		unsigned int expected = saved_role ? 3 : 5;
+		if (s->data_len != expected) {
+			malformed++;
+			return true;
+		}
+		printk("MODE0 run=%u index=%u aa=%u bit_errors=%u rssi=%d antenna=%u "
+		       "freq_offset_raw=%u\n", run_id, index, s->data[0] & 15,
+		       s->data[0] >> 4, (int8_t)s->data[1], s->data[2],
+		       saved_role ? 0xffff : sys_get_le16(s->data + 3));
+	} else if (s->mode == 2) {
+		if (n_ap != N_AP || s->data_len != 1 + 4 * (n_ap + 1) ||
+		    bt_le_cs_get_antenna_path(n_ap, s->data[0], 0) < 0) {
+			malformed++;
+			return true;
+		}
+		for (unsigned int t = 0; t < (s->data_len - 1) / 4; t++) {
+			const uint8_t *pct = s->data + 1 + t * 4;
+			struct bt_le_cs_iq_sample iq = bt_le_cs_parse_pct(pct);
+			unsigned int q = pct[3] & 15, ext = pct[3] >> 4;
+			printk("TONE run=%u index=%u slot=%u permutation=%u pct=",
+			       run_id, index, t, s->data[0]);
+			hex(pct, 3);
+			int path = bt_le_cs_get_antenna_path(n_ap, s->data[0], t) + 1;
+			printk(" i=%d q=%d quality=%u extension=%u quality_ok=%u "
+			       "n_ap=%u path=%d initiator_antenna=1 reflector_antenna=%d\n",
+			       iq.i, iq.q, q, ext, q <= BT_HCI_LE_CS_TONE_QUALITY_MED,
+			       n_ap, path, path);
+		}
+	}
+	return true;
+}
+
+/* Check framing before calling the SDK parser, which assumes well-formed HCI data. */
+static bool framing(const uint8_t *data, unsigned int length, unsigned int *steps)
+{
+	*steps = 0;
+	while (length) {
+		if (length < 3 || data[2] > length - 3) {
+			return false;
+		}
+		unsigned int n = 3U + data[2];
+		data += n;
+		length -= n;
+		(*steps)++;
+	}
+	return true;
+}
+
+static void dump(void)
+{
+	if (!saved) {
+		printk("ERROR no_capture\n");
+		return;
+	}
+	step_index = n0 = n2 = empty = malformed = 0;
+	printk("CAPTURE run=%u role=%u offset=%d channels=%u prefix=%u nonce=%u "
+	       "events=%u bytes=%u overflow=%u t_pm=%u t_sw=%u subevent_us=%u\n",
+	       run_id, saved_role, saved_offset, saved_count, saved_prefix,
+	       saved_nonce, events, used, overflow, T_PM_US, CS_T_SW, SUBEVENT_US);
+	for (unsigned int e = 0; e < events; e++) {
+		const struct bt_conn_le_cs_subevent_result *r = &capture[e].result;
+		uint8_t *data = raw + capture[e].start;
+		unsigned int length = capture[e].length, framed_steps;
+		printk("RESULT run=%u event=%u steps=%u proc=%u sub=%u proc_abort=%u "
+		       "sub_abort=%u abort_step=%u n_ap=%u freq_comp_raw=%u "
+		       "ref_power=%d procedure_counter=%u proc_reason=%s sub_reason=%s\n",
+		       run_id, e, r->header.num_steps_reported,
+		       r->header.procedure_done_status, r->header.subevent_done_status,
+		       r->header.procedure_abort_reason, r->header.subevent_abort_reason,
+		       r->header.abort_step, r->header.num_antenna_paths,
+		       r->header.frequency_compensation, r->header.reference_power_level,
+		       r->header.procedure_counter, proc_reason(r->header.procedure_abort_reason),
+		       sub_reason(r->header.subevent_abort_reason));
+		printk("RAW run=%u event=%u bytes=%u crc32=%08x hex=", run_id, e,
+		       length, crc32_ieee(data, length));
+		hex(data, length);
+		printk("\n");
+		if (!framing(data, length, &framed_steps) ||
+		    framed_steps != r->header.num_steps_reported) {
+			malformed++;
+			printk("ERROR raw_framing_or_step_count event=%u\n", e);
+			continue;
+		}
+		struct net_buf_simple buf;
+		net_buf_simple_init_with_data(&buf, data, length);
+		uint8_t n_ap = r->header.num_antenna_paths;
+		while (buf.len) {
+			unsigned int frame_len = 3U + buf.data[2];
+			if (!buf.data[2]) {
+				struct bt_le_cs_subevent_step s = {
+					.mode = buf.data[0], .channel = buf.data[1],
+					.data_len = 0, .data = buf.data + 3,
+				};
+				step_cb(&s, &n_ap);
+			} else {
+				struct net_buf_simple frame;
+				net_buf_simple_init_with_data(&frame, buf.data, frame_len);
+				bt_le_cs_step_data_parse(&frame, step_cb, &n_ap);
+			}
+			net_buf_simple_pull(&buf, frame_len);
+		}
+	}
+	printk("SUMMARY run=%u steps=%u mode0=%u mode2=%u empty=%u malformed=%u "
+	       "overflow=%u\n", run_id, step_index, n0, n2, empty, malformed, overflow);
+}
+
+static void run_test(unsigned int id)
+{
+	struct bt_le_cs_test_param p = {0};
+	if (recover) {
+		printk("ERROR reset_or_stop_required\n");
+		return;
+	}
+	run_id = id;
+	used = events = overflow = 0;
+	saved_role = role;
+	saved_offset = offset;
+	saved_count = count;
+	saved_prefix = prefix;
+	saved_nonce = nonce;
+	saved = false;
+	k_sem_reset(&results);
+	k_sem_reset(&ended);
+	p.main_mode = BT_CONN_LE_CS_MAIN_MODE_2;
+	p.sub_mode = BT_CONN_LE_CS_SUB_MODE_UNUSED;
+	p.main_mode_repetition = 0;
+	p.mode_0_steps = 3;
+	p.role = role ? BT_CONN_LE_CS_ROLE_REFLECTOR : BT_CONN_LE_CS_ROLE_INITIATOR;
+	p.rtt_type = BT_CONN_LE_CS_RTT_TYPE_AA_ONLY;
+	p.cs_sync_phy = BT_CONN_LE_CS_SYNC_1M_PHY;
+	p.cs_sync_antenna_selection = BT_LE_CS_TEST_CS_SYNC_ANTENNA_SELECTION_ONE;
+	p.subevent_len = SUBEVENT_US;
+	p.max_num_subevents = 1;
+	p.t_ip1_time = 145;
+	p.t_ip2_time = 145;
+	p.t_fcs_time = 150;
+	p.t_pm_time = T_PM_US;
+	p.t_sw_time = CS_T_SW;
+	p.tone_antenna_config_selection = BT_LE_CS_TONE_ANTENNA_CONFIGURATION_A1_B2;
+	p.transmit_power_level = BT_HCI_OP_LE_CS_TEST_MAXIMIZE_TX_POWER;
+	p.initiator_snr_control = BT_LE_CS_SNR_CONTROL_NOT_USED;
+	p.reflector_snr_control = BT_LE_CS_SNR_CONTROL_NOT_USED;
+	p.drbg_nonce = nonce;
+	p.override_config = BIT(0) | BIT(5);
+	p.override_config_0.channel_map_repetition = 1;
+	p.override_config_0.set.num_channels = count;
+	p.override_config_0.set.channels = channels;
+	p.override_config_5.cs_sync_aa_initiator = 0x4D7B8A2F;
+	p.override_config_5.cs_sync_aa_reflector = 0x96F93DB1;
+	active = true;
+	int err = bt_le_cs_start_test(&p);
+	printk("START_RETURN run=%u err=%d\n", run_id, err);
+	if (err) {
+		active = false;
+		return;
+	}
+	err = k_sem_take(&results, K_SECONDS(5));
+	printk("WAIT_RESULT run=%u err=%d\n", run_id, err);
+	int stop_err = bt_le_cs_stop_test();
+	printk("STOP_RETURN run=%u err=%d\n", run_id, stop_err);
+	int end_err = stop_err ? stop_err : k_sem_take(&ended, K_SECONDS(2));
+	printk("WAIT_END run=%u err=%d\n", run_id, end_err);
+	active = false;
+	recover = stop_err || end_err;
+	/* No parsing or UART output in the result callback. */
+	saved = true;
+	dump();
+}
+
+static bool number(const char *text, long *value)
+{
+	char *end;
+	errno = 0;
+	*value = strtol(text, &end, 0);
+	return !errno && end != text && *end == '\0';
+}
+
+int main(void)
+{
+	printk("CS_TAG_ARRAY version=2 no_acl=1\n");
+	int err = bt_enable(NULL);
+	if (err) {
+		printk("ERROR bt_enable=%d\n", err);
+		return 0;
+	}
+	const struct bt_le_cs_test_cb cb = {
+		.le_cs_test_subevent_data_available = result_cb,
+		.le_cs_test_end_complete = end_cb,
+	};
+	/* SDK stores a copy of the callbacks, as in the official sample. */
+	err = bt_le_cs_test_cb_register(cb);
+	if (err) {
+		printk("ERROR callback_register=%d\n", err);
+		return 0;
+	}
+	make_channels(role, offset, count, prefix);
+	console_getline_init();
+	show();
+	while (true) {
+		printk("READY role=%u\n", role);
+		char *line = console_getline();
+		char *arg = strchr(line, ' ');
+		if (arg) {
+			*arg++ = '\0';
+		}
+		long value = 0;
+		if (!strcmp(line, "show") && !arg) {
+			show();
+		} else if (!strcmp(line, "dump") && !arg) {
+			dump();
+		} else if (!strcmp(line, "run") && (!arg || (number(arg, &value) &&
+			   value >= 0 && value <= 0x7fffffff))) {
+			run_test(arg ? value : run_id + 1);
+		} else if (!strcmp(line, "stop") && !arg) {
+			k_sem_reset(&ended);
+			err = bt_le_cs_stop_test();
+			int wait = err ? err : k_sem_take(&ended, K_SECONDS(2));
+			recover = err || wait;
+			printk("RECOVERY stop=%d end=%d\n", err, wait);
+		} else if (arg && number(arg, &value) &&
+			   (!strcmp(line, "offset") || !strcmp(line, "channels") ||
+			    !strcmp(line, "prefix") || !strcmp(line, "nonce"))) {
+			bool ok = false;
+			if (!strcmp(line, "nonce")) {
+				ok = value >= 0 && value <= 65535;
+				if (ok) nonce = value;
+			} else if (!strcmp(line, "offset")) {
+				ok = value >= -78 && value <= 78 &&
+				     make_channels(role, value, count, prefix);
+				if (ok) offset = value;
+			} else if (!strcmp(line, "channels")) {
+				ok = value >= 15 && value <= MAX_CHANNELS &&
+				     make_channels(role, offset, value, prefix);
+				if (ok) count = value;
+			} else {
+				ok = value >= 3 && value <= count &&
+				     make_channels(role, offset, count, value);
+				if (ok) prefix = value;
+			}
+			printk("%s %s=%ld\n", ok ? "ACK" : "ERROR invalid", line, value);
+		} else {
+			printk("HELP offset <MHz>; channels <15..35>; "
+			       "prefix <3..channels>; nonce <0..65535>; run [id]; show; dump; stop\n");
+		}
+	}
+	return 0;
+}

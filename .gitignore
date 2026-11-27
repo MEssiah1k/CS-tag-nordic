@@ -1,0 +1,13 @@
+# Local SDKs, reference checkouts, builds and machine backups
+/ncs/
+/zephyr/
+/build/
+/backups/
+/logs/
+
+# Local Python environments and bytecode
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

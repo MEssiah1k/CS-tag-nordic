@@ -1,0 +1,4 @@
+show
+CONFIG role=0 offset=0 channels=20 prefix=3 nonce=4660 mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 subevent_us=5000 override=33 no_acl=1
+CHANNELS 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
+READY role=0

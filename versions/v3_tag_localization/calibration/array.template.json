@@ -1,0 +1,36 @@
+{
+  "calibration_id": "unavailable",
+  "status": "template_pending_measurement",
+  "measured_at": null,
+  "hardware_revision": null,
+  "wiring_revision": null,
+  "reference_reflector_antenna": 1,
+  "frame": {
+    "origin": "B antenna 1 phase center",
+    "x_axis": null,
+    "y_axis": null,
+    "z_axis": null,
+    "outward_direction": null,
+    "positive_angle_convention": null
+  },
+  "elements": [
+    {"reflector_antenna": 1, "tone_path": 1, "position_m": [0, 0, 0], "switch_state": null},
+    {"reflector_antenna": 2, "tone_path": 2, "position_m": null, "switch_state": null}
+  ],
+  "switch": {
+    "model": null,
+    "dk_rf_connection": null,
+    "supply_v": null,
+    "pins_and_polarity": null,
+    "configured_us": 2,
+    "measured_settling_us": null,
+    "method": null
+  },
+  "channel_response": {
+    "method": null,
+    "validated_band_hz": null,
+    "entry_fields": ["receiver", "nominal_receive_frequency_hz", "tone_path", "wiring_revision", "relative_gain_db", "relative_phase_rad"],
+    "entries": []
+  },
+  "unresolved": ["physical path mapping", "tag coherence and initial phase", "sequential sampling phase correction"]
+}

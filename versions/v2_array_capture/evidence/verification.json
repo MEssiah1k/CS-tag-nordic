@@ -1,0 +1,41 @@
+{
+  "validation_date": "2026-11-27",
+  "initiator": {
+    "status": "build_pass",
+    "n_ap": 2,
+    "local_antennas": 1,
+    "switch_us": 2,
+    "log": "evidence/build-initiator.log",
+    "hex": "bin/initiator/merged.hex",
+    "elf": "bin/initiator/zephyr.elf",
+    "hex_sha256": "56edd9ba7a8bbebfb6fc7cac5eb5833527d93e3561fa87c70097437639ac35e8",
+    "elf_sha256": "6b63bd8d656c38e26614723a01f8b6b3b793e61627ca10c58dcb00a1fad4f828"
+  },
+  "reflector": {
+    "status": "emulated_gpio_build_pass",
+    "n_ap": 2,
+    "local_antennas": 2,
+    "switch_us": 2,
+    "log": "evidence/build-reflector-check.log",
+    "real_overlay": "pending_actual_wiring",
+    "deployable_firmware": null
+  },
+  "host": {
+    "status": "pass",
+    "tests": 13,
+    "log": "evidence/host-tests.log",
+    "fixture_origin": "synthetic",
+    "fixture_input": "evidence/synthetic-replay-input",
+    "fixture_output": "evidence/synthetic-replay-output",
+    "steps_per_device": 23,
+    "tones_per_device": 60,
+    "reference_pairs": 17,
+    "usable_reflector_path_2_points": 16
+  },
+  "pending_hardware": [
+    "Wiring, switch settling time and physical path mapping",
+    "Flash the matching real A/B images and confirm complete N_AP=2 scans",
+    "Bidirectional tag OFF/ON/OFF and repeatability at known directions",
+    "Measured array calibration and a real replay round for V3"
+  ]
+}

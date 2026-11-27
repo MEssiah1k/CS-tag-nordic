@@ -1,0 +1,14 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    cs_antenna_switch: cs-antenna-config {
+        compatible = "nordic,bt-cs-antenna-switch";
+        status = "okay";
+        /* Template only. Replace tokens using the verified truth table.
+         * Mode 1: one SELECT GPIO, logical 0 -> ANT1 and 1 -> ANT2.
+         * Mode 0: list two GPIO specifiers in ANT1, ANT2 order.
+         */
+        multiplexing-mode = <1>;
+        ant-gpios = <&GPIO_CONTROLLER GPIO_PIN GPIO_POLARITY>;
+    };
+};

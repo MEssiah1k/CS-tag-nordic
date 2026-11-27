@@ -1,0 +1,150 @@
+[
+  {
+    "sha256": "7954f6ecf1a494318f7a9851f01181579ff3b7c37cfc7f02a05300fb197337bb",
+    "path": "bin/merged.hex"
+  },
+  {
+    "sha256": "4deaa599b0f014c49aa69d90c15914b1a19223faded7abe4596c0c940a7ca2eb",
+    "path": "bin/zephyr.elf"
+  },
+  {
+    "sha256": "28255b5735950fef1cd6ba07ef532860965448c1d7f45985ec907dd15cfcf260",
+    "path": "build.ps1"
+  },
+  {
+    "sha256": "959f51ca7f47f84e053dcc687a07d08b739f97bd8b699c7283e7040511b02c01",
+    "path": "configs/default.json"
+  },
+  {
+    "sha256": "71adf07bad32c44d6b0056da4aecc754eca4ffa12ba16216e2520c3957609a38",
+    "path": "docs/CS-tag测距与定位数学原理.md"
+  },
+  {
+    "sha256": "b5987fe05f94e6e25334112fa124fdf31d81b4117a7681b9745e6e207a27f6ac",
+    "path": "docs/CS-tag分版本开发方案.md"
+  },
+  {
+    "sha256": "bab1f60b737c3986e608e18a2d86ae1f8dcc3f25ee51a08f63f17be4a3724a13",
+    "path": "docs/CS-tag项目介绍.md"
+  },
+  {
+    "sha256": "d3c333cfcccd2c7c6b1da431a59081d61113a794d9d10a226c6a73e6c1ae0775",
+    "path": "evidence/build.log"
+  },
+  {
+    "sha256": "3f48f0891b1221c78beea7c42efeca71c4d61c8860fdc629c5e3d73c2a484eb7",
+    "path": "evidence/deployment-console.log"
+  },
+  {
+    "sha256": "a2d0f5d073669b8218f6d774b4a150c6bcbaea29017b0648640ca1490de14f03",
+    "path": "evidence/deployment-flash.log"
+  },
+  {
+    "sha256": "a92e4a9571808d8f81bc390a88c23a87034709342b97be6178d93b73374bca04",
+    "path": "evidence/historical-replay-input/config.json"
+  },
+  {
+    "sha256": "de43efd6352a97cf695e9af75de85db61c0d52f56999b81ad72a46cd791b0d9a",
+    "path": "evidence/historical-replay-input/initiator.log"
+  },
+  {
+    "sha256": "3273366d37cf461a1b5629b1270655b249fb27e9178420f446faf44d62d30606",
+    "path": "evidence/historical-replay-input/reflector.log"
+  },
+  {
+    "sha256": "e8fd7dcab4adc8b0c1f882995ad6c71a025bf4efefa0ad9a4c5ee530fce94804",
+    "path": "evidence/historical-replay/execution.json"
+  },
+  {
+    "sha256": "358ced183cbf8049bab608aa9b0d54b4b1f8f32335a3fd27739d502ab26f446f",
+    "path": "evidence/historical-replay/initiator-event0.bin"
+  },
+  {
+    "sha256": "ebd95176503d028334590af228d35c9d67da766d629f03baa982884de89ac5f7",
+    "path": "evidence/historical-replay/initiator.json"
+  },
+  {
+    "sha256": "d174125099d872f9b1693d172011200d3cb4d4f39866a1bfbaaf6c03f1a508c4",
+    "path": "evidence/historical-replay/reflector-event0.bin"
+  },
+  {
+    "sha256": "900dd09ea5d8417fecf8840636e94d6d1c4b8ee1481abc8cf7c361a8a90a8656",
+    "path": "evidence/historical-replay/reflector.json"
+  },
+  {
+    "sha256": "65ede105b66b0238a517375ccbd8328fae036c5cd1437f39a238e62b24a5c62f",
+    "path": "evidence/historical-replay/steps.csv"
+  },
+  {
+    "sha256": "e3f823cc0b2f6b798d72371b5c6fcbe365a8595cf0d1e6c0688dc12d0d24e53a",
+    "path": "evidence/historical-replay/tag-link.json"
+  },
+  {
+    "sha256": "11b823fa1ae9a984e9a578cef4b1ff0edc7a6a24339861d7132e2470bcaa488b",
+    "path": "evidence/historical-replay/tones.csv"
+  },
+  {
+    "sha256": "103379a59a4b5b945fda3e025c7aa18cfe224fb2813e3207c913a3fd03c06123",
+    "path": "evidence/host-tests.log"
+  },
+  {
+    "sha256": "10e5373c3e6e2e567a084347663d7ba5ffe14d012e7867871809bd6e663ad2e9",
+    "path": "evidence/verification.json"
+  },
+  {
+    "sha256": "e1266008457acca6637d266a8056e1522bff39fae245653a496c0fce8d54abd4",
+    "path": "firmware/CMakeLists.txt"
+  },
+  {
+    "sha256": "0b5fe07b83e2150cb53c471dfe6dcc3b8246ca7830a7cf66abea7856b1703c8f",
+    "path": "firmware/prj.conf"
+  },
+  {
+    "sha256": "bb099b2c58c2f66cb6d998ade674e957adcb6bc8b2689b6746b3fc04a6e1260e",
+    "path": "firmware/src/main.c"
+  },
+  {
+    "sha256": "7a071724ad5d681f603cddb07cf4bd3a99b37139edaa1e929b2d6609d5fa585a",
+    "path": "flash.ps1"
+  },
+  {
+    "sha256": "841deda8f088d9ce3b1275734ff430fe3643c50465b318a0091153a5fe4f0c24",
+    "path": "host/compare.py"
+  },
+  {
+    "sha256": "4596eebe36c8992e31721de1bb116a54c9a0985c4391e66ba401b51106c5282a",
+    "path": "host/cs_data.py"
+  },
+  {
+    "sha256": "a902d96d232172f11a9152c885cbc0de6629bb5326995fdfc00387f3b6080c04",
+    "path": "host/experiment.py"
+  },
+  {
+    "sha256": "70733c816881ef5cf5bc0ac379d3c67ff706a89b13f1d764ae202d0319f8c637",
+    "path": "host/replay.py"
+  },
+  {
+    "sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+    "path": "host/requirements.txt"
+  },
+  {
+    "sha256": "b3aceeee4aa75ef954e119e1c79e8454d962de858de01c7530165d3bb0f7a741",
+    "path": "host/test_cs_data.py"
+  },
+  {
+    "sha256": "83da7bf29aa731699e6ff2e455a9dc511be96b1532b8215f9b3ad9b33040434a",
+    "path": "host/test_v1.py"
+  },
+  {
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "path": "LICENSE"
+  },
+  {
+    "sha256": "b5bf096caaaa305594bbfd76d8b7b6b6f241df754c4e7f3362656b4db5b96aed",
+    "path": "README.md"
+  },
+  {
+    "sha256": "f83207892278a301e205eef16ded269309347888af202daf6987fbc00a1544dd",
+    "path": "version.json"
+  }
+]

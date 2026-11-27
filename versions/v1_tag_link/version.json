@@ -1,0 +1,15 @@
+{
+  "version_id": "v1_tag_link",
+  "revision": "0.1.0",
+  "parent": "full",
+  "parent_source_sha256": "bb099b2c58c2f66cb6d998ade674e957adcb6bc8b2689b6746b3fc04a6e1260e",
+  "sdk": "NCS v3.1.0",
+  "sdk_nrf_commit": "6c6e5b32496eb7203f4c52ae9b3575949eab522e",
+  "zephyr_commit": "1612683d4010b571be79f21d86edf683aac37679",
+  "frequency_offset_hz": 1000000,
+  "data_schema_version": 1,
+  "firmware_sha256": "7954f6ecf1a494318f7a9851f01181579ff3b7c37cfc7f02a05300fb197337bb",
+  "validation_state": "deployment_passed_rf_pending",
+  "evidence": "evidence/verification.json",
+  "source_sha256": "644b7b93ad2895265a85395f303c6c3865737969a731403779add8a3d0027abd"
+}

@@ -1,0 +1,18 @@
+test_crc_failure_detected_on_capture (test_cs_data.DecodeTests) ... ok
+test_crc_reference (test_cs_data.DecodeTests) ... ok
+test_fit_requires_enough_channels (test_cs_data.DecodeTests) ... ok
+test_frame_truncation (test_cs_data.DecodeTests) ... ok
+test_heterofrequency_fit_is_disabled (test_cs_data.DecodeTests) ... ok
+test_hex_tokens_keep_leading_zeros (test_cs_data.DecodeTests) ... ok
+test_known_phase_slope (test_cs_data.DecodeTests) ... ok
+test_pair_validation_rejects_mismatch (test_cs_data.DecodeTests) ... ok
+test_quality_and_extension_preserved (test_cs_data.DecodeTests) ... ok
+test_signed_iq_extremes (test_cs_data.DecodeTests) ... ok
+test_impossible_permutation_and_missing_extension_fail_decode (test_v2.ArrayReplayTests) ... ok
+test_reference_path_and_quality_follow_permutation (test_v2.ArrayReplayTests) ... ok
+test_wrong_path_count_retains_raw_and_fails_pair (test_v2.ArrayReplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.111s
+
+OK

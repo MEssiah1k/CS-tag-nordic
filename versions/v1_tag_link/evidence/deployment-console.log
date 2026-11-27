@@ -1,0 +1,2 @@
+{"round_id": 1, "tag_state": "unknown", "execution_pass": true, "evidence_status": "pending_rf_validation", "directions": {"B_to_A": {"receiver": "initiator", "expected_points": 17, "ordinary_points": 17, "usable_points": 0, "quality_counts": {"2": 17}, "median_iq_magnitude": 3.0}, "A_to_B": {"receiver": "reflector", "expected_points": 17, "ordinary_points": 17, "usable_points": 0, "quality_counts": {"2": 17}, "median_iq_magnitude": 3.1622776601683795}}}
+SAVED D:\cs-test-mode\versions\v1_tag_link\captures\20261127T075908Z-3566c86fd28f

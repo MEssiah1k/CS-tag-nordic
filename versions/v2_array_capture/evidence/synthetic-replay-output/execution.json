@@ -1,0 +1,10 @@
+{
+  "round_id": 1,
+  "execution_pass": true,
+  "errors": [],
+  "idle": {
+    "initiator": true,
+    "reflector": true
+  },
+  "transport_error": null
+}

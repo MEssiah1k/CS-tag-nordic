@@ -1,0 +1,121 @@
+run 1010
+START_RETURN run=1010 err=0
+WAIT_RESULT run=1010 err=0
+STOP_RETURN run=1010 err=0
+WAIT_END run=1010 err=0
+CAPTURE run=1010 role=1 offset=0 channels=35 prefix=3 nonce=4660 events=1 bytes=438 overflow=0
+RESULT run=1010 event=0 steps=38 proc=0 sub=0 proc_abort=0 sub_abort=0 abort_step=255 n_ap=1 freq_comp_raw=49152 ref_power=-39 procedure_counter=0 proc_reason=NONE sub_reason=NONE
+RAW run=1010 event=0 bytes=438 crc32=c1ae28d4 hex=00280300c70100290300c701002a0300c70102280900dddff800fc2f0012022909008f4f02008d0f0220022a090018200700ffcfff12022b09007220ff00ffcfff12022c0900facff800fc0f0012022d09008e8fff00ffcfff12022e0900e5ef060000c0ff12022f090066b0020065e00220023009003e50fa004490fa2002310900b60ffb00bcaffa2002320900a0ff0200ff3f00120233090016600600003000120234090066d00000ffcfff120235090052b003004e1004200236090047a0fb0003e0ff1202370900cccffa00cdaffa2102380900a41f0200fcffff12023909000cf0050008000620023a09005fb000000a100012023b09002590fa002cd0fa20023c0900bdeffb00bedffb20023d0900ad8f0200fd2f0012023e090004b00500ff3f0012023f090055f00100fddfff12024009003f00fc000120001202410900dedffa00fcefff1202420900a88fff00a90fff2002430900cb6f0400c73f04200244090024e00400fc0f00120245090055b0000054e0002002460900bdaffc00c06ffc2002470900b47f0200fcffff12024809000740050003500520024909004fc001004d000220024a09003b40fc00fcffff12
+STEP run=1010 index=0 mode=0 channel=40 nominal_mhz=2442 len=3 hex=00c701
+MODE0 run=1010 index=0 aa=0 bit_errors=0 rssi=-57 antenna=1 freq_offset_raw=65535
+STEP run=1010 index=1 mode=0 channel=41 nominal_mhz=2443 len=3 hex=00c701
+MODE0 run=1010 index=1 aa=0 bit_errors=0 rssi=-57 antenna=1 freq_offset_raw=65535
+STEP run=1010 index=2 mode=0 channel=42 nominal_mhz=2444 len=3 hex=00c701
+MODE0 run=1010 index=2 aa=0 bit_errors=0 rssi=-57 antenna=1 freq_offset_raw=65535
+STEP run=1010 index=3 mode=2 channel=40 nominal_mhz=2442 len=9 hex=00dddff800fc2f0012
+TONE run=1010 index=3 slot=0 permutation=0 pct=dddff8 i=-35 q=-115 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=3 slot=1 permutation=0 pct=fc2f00 i=-4 q=2 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=4 mode=2 channel=41 nominal_mhz=2443 len=9 hex=008f4f02008d0f0220
+TONE run=1010 index=4 slot=0 permutation=0 pct=8f4f02 i=-113 q=36 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=4 slot=1 permutation=0 pct=8d0f02 i=-115 q=32 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=5 mode=2 channel=42 nominal_mhz=2444 len=9 hex=0018200700ffcfff12
+TONE run=1010 index=5 slot=0 permutation=0 pct=182007 i=24 q=114 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=5 slot=1 permutation=0 pct=ffcfff i=-1 q=-4 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=6 mode=2 channel=43 nominal_mhz=2445 len=9 hex=007220ff00ffcfff12
+TONE run=1010 index=6 slot=0 permutation=0 pct=7220ff i=114 q=-14 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=6 slot=1 permutation=0 pct=ffcfff i=-1 q=-4 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=7 mode=2 channel=44 nominal_mhz=2446 len=9 hex=00facff800fc0f0012
+TONE run=1010 index=7 slot=0 permutation=0 pct=facff8 i=-6 q=-116 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=7 slot=1 permutation=0 pct=fc0f00 i=-4 q=0 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=8 mode=2 channel=45 nominal_mhz=2447 len=9 hex=008e8fff00ffcfff12
+TONE run=1010 index=8 slot=0 permutation=0 pct=8e8fff i=-114 q=-8 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=8 slot=1 permutation=0 pct=ffcfff i=-1 q=-4 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=9 mode=2 channel=46 nominal_mhz=2448 len=9 hex=00e5ef060000c0ff12
+TONE run=1010 index=9 slot=0 permutation=0 pct=e5ef06 i=-27 q=110 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=9 slot=1 permutation=0 pct=00c0ff i=0 q=-4 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=10 mode=2 channel=47 nominal_mhz=2449 len=9 hex=0066b0020065e00220
+TONE run=1010 index=10 slot=0 permutation=0 pct=66b002 i=102 q=43 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=10 slot=1 permutation=0 pct=65e002 i=101 q=46 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=11 mode=2 channel=48 nominal_mhz=2450 len=9 hex=003e50fa004490fa20
+TONE run=1010 index=11 slot=0 permutation=0 pct=3e50fa i=62 q=-91 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=11 slot=1 permutation=0 pct=4490fa i=68 q=-87 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=12 mode=2 channel=49 nominal_mhz=2451 len=9 hex=00b60ffb00bcaffa20
+TONE run=1010 index=12 slot=0 permutation=0 pct=b60ffb i=-74 q=-80 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=12 slot=1 permutation=0 pct=bcaffa i=-68 q=-86 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=13 mode=2 channel=50 nominal_mhz=2452 len=9 hex=00a0ff0200ff3f0012
+TONE run=1010 index=13 slot=0 permutation=0 pct=a0ff02 i=-96 q=47 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=13 slot=1 permutation=0 pct=ff3f00 i=-1 q=3 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=14 mode=2 channel=51 nominal_mhz=2453 len=9 hex=001660060000300012
+TONE run=1010 index=14 slot=0 permutation=0 pct=166006 i=22 q=102 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=14 slot=1 permutation=0 pct=003000 i=0 q=3 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=15 mode=2 channel=52 nominal_mhz=2454 len=9 hex=0066d00000ffcfff12
+TONE run=1010 index=15 slot=0 permutation=0 pct=66d000 i=102 q=13 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=15 slot=1 permutation=0 pct=ffcfff i=-1 q=-4 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=16 mode=2 channel=53 nominal_mhz=2455 len=9 hex=0052b003004e100420
+TONE run=1010 index=16 slot=0 permutation=0 pct=52b003 i=82 q=59 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=16 slot=1 permutation=0 pct=4e1004 i=78 q=65 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=17 mode=2 channel=54 nominal_mhz=2456 len=9 hex=0047a0fb0003e0ff12
+TONE run=1010 index=17 slot=0 permutation=0 pct=47a0fb i=71 q=-70 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=17 slot=1 permutation=0 pct=03e0ff i=3 q=-2 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=18 mode=2 channel=55 nominal_mhz=2457 len=9 hex=00cccffa00cdaffa21
+TONE run=1010 index=18 slot=0 permutation=0 pct=cccffa i=-52 q=-84 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=18 slot=1 permutation=0 pct=cdaffa i=-51 q=-86 quality=1 extension=2 quality_ok=1
+STEP run=1010 index=19 mode=2 channel=56 nominal_mhz=2458 len=9 hex=00a41f0200fcffff12
+TONE run=1010 index=19 slot=0 permutation=0 pct=a41f02 i=-92 q=33 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=19 slot=1 permutation=0 pct=fcffff i=-4 q=-1 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=20 mode=2 channel=57 nominal_mhz=2459 len=9 hex=000cf0050008000620
+TONE run=1010 index=20 slot=0 permutation=0 pct=0cf005 i=12 q=95 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=20 slot=1 permutation=0 pct=080006 i=8 q=96 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=21 mode=2 channel=58 nominal_mhz=2460 len=9 hex=005fb000000a100012
+TONE run=1010 index=21 slot=0 permutation=0 pct=5fb000 i=95 q=11 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=21 slot=1 permutation=0 pct=0a1000 i=10 q=1 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=22 mode=2 channel=59 nominal_mhz=2461 len=9 hex=002590fa002cd0fa20
+TONE run=1010 index=22 slot=0 permutation=0 pct=2590fa i=37 q=-87 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=22 slot=1 permutation=0 pct=2cd0fa i=44 q=-83 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=23 mode=2 channel=60 nominal_mhz=2462 len=9 hex=00bdeffb00bedffb20
+TONE run=1010 index=23 slot=0 permutation=0 pct=bdeffb i=-67 q=-66 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=23 slot=1 permutation=0 pct=bedffb i=-66 q=-67 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=24 mode=2 channel=61 nominal_mhz=2463 len=9 hex=00ad8f0200fd2f0012
+TONE run=1010 index=24 slot=0 permutation=0 pct=ad8f02 i=-83 q=40 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=24 slot=1 permutation=0 pct=fd2f00 i=-3 q=2 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=25 mode=2 channel=62 nominal_mhz=2464 len=9 hex=0004b00500ff3f0012
+TONE run=1010 index=25 slot=0 permutation=0 pct=04b005 i=4 q=91 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=25 slot=1 permutation=0 pct=ff3f00 i=-1 q=3 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=26 mode=2 channel=63 nominal_mhz=2465 len=9 hex=0055f00100fddfff12
+TONE run=1010 index=26 slot=0 permutation=0 pct=55f001 i=85 q=31 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=26 slot=1 permutation=0 pct=fddfff i=-3 q=-3 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=27 mode=2 channel=64 nominal_mhz=2466 len=9 hex=003f00fc0001200012
+TONE run=1010 index=27 slot=0 permutation=0 pct=3f00fc i=63 q=-64 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=27 slot=1 permutation=0 pct=012000 i=1 q=2 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=28 mode=2 channel=65 nominal_mhz=2467 len=9 hex=00dedffa00fcefff12
+TONE run=1010 index=28 slot=0 permutation=0 pct=dedffa i=-34 q=-83 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=28 slot=1 permutation=0 pct=fcefff i=-4 q=-2 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=29 mode=2 channel=66 nominal_mhz=2468 len=9 hex=00a88fff00a90fff20
+TONE run=1010 index=29 slot=0 permutation=0 pct=a88fff i=-88 q=-8 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=29 slot=1 permutation=0 pct=a90fff i=-87 q=-16 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=30 mode=2 channel=67 nominal_mhz=2469 len=9 hex=00cb6f0400c73f0420
+TONE run=1010 index=30 slot=0 permutation=0 pct=cb6f04 i=-53 q=70 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=30 slot=1 permutation=0 pct=c73f04 i=-57 q=67 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=31 mode=2 channel=68 nominal_mhz=2470 len=9 hex=0024e00400fc0f0012
+TONE run=1010 index=31 slot=0 permutation=0 pct=24e004 i=36 q=78 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=31 slot=1 permutation=0 pct=fc0f00 i=-4 q=0 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=32 mode=2 channel=69 nominal_mhz=2471 len=9 hex=0055b0000054e00020
+TONE run=1010 index=32 slot=0 permutation=0 pct=55b000 i=85 q=11 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=32 slot=1 permutation=0 pct=54e000 i=84 q=14 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=33 mode=2 channel=70 nominal_mhz=2472 len=9 hex=00bdaffc00c06ffc20
+TONE run=1010 index=33 slot=0 permutation=0 pct=bdaffc i=-67 q=-54 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=33 slot=1 permutation=0 pct=c06ffc i=-64 q=-58 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=34 mode=2 channel=71 nominal_mhz=2473 len=9 hex=00b47f0200fcffff12
+TONE run=1010 index=34 slot=0 permutation=0 pct=b47f02 i=-76 q=39 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=34 slot=1 permutation=0 pct=fcffff i=-4 q=-1 quality=2 extension=1 quality_ok=0
+STEP run=1010 index=35 mode=2 channel=72 nominal_mhz=2474 len=9 hex=000740050003500520
+TONE run=1010 index=35 slot=0 permutation=0 pct=074005 i=7 q=84 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=35 slot=1 permutation=0 pct=035005 i=3 q=85 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=36 mode=2 channel=73 nominal_mhz=2475 len=9 hex=004fc001004d000220
+TONE run=1010 index=36 slot=0 permutation=0 pct=4fc001 i=79 q=28 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=36 slot=1 permutation=0 pct=4d0002 i=77 q=32 quality=0 extension=2 quality_ok=1
+STEP run=1010 index=37 mode=2 channel=74 nominal_mhz=2476 len=9 hex=003b40fc00fcffff12
+TONE run=1010 index=37 slot=0 permutation=0 pct=3b40fc i=59 q=-60 quality=0 extension=0 quality_ok=1
+TONE run=1010 index=37 slot=1 permutation=0 pct=fcffff i=-4 q=-1 quality=2 extension=1 quality_ok=0
+SUMMARY run=1010 steps=38 mode0=3 mode2=35 empty=0 malformed=0 overflow=0
+READY role=1

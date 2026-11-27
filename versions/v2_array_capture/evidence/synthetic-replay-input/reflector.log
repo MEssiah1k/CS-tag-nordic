@@ -1,0 +1,92 @@
+START_RETURN run=1 err=0
+WAIT_RESULT run=1 err=0
+STOP_RETURN run=1 err=0
+WAIT_END run=1 err=0
+CAPTURE run=1 role=1 offset=1 channels=20 prefix=3 nonce=4660 events=1 bytes=338 overflow=0 t_pm=40 t_sw=2 subevent_us=24000
+RESULT run=1 event=0 steps=23 proc=0 sub=0 proc_abort=0 sub_abort=0 abort_step=255 n_ap=2
+RAW run=1 event=0 bytes=338 crc32=3d661da1 hex=00280300d00100290300d001002a0300d00102280d01dfe0ff00d5f0ff000000001302290d00d6f0ff00e0e0ff0000000013022a0d01e1e0ff00d7f0ff0000000013022c0d00d8f0ff00e2e0ff0200000013022d0d01e3e0ff00d9f0ff0000000013022e0d00daf0ff00e4e0ff0000000013022f0d01e5e0ff00dbf0ff000000001302300d00dcf0ff00e6e0ff000000001302310d01e7e0ff00ddf0ff000000001302320d00def0ff00e8e0ff000000001302330d01e9e0ff00dff0ff000000001302340d00e0f0ff00eae0ff000000001302350d01ebe0ff00e1f0ff000000001302360d00e2f0ff00ece0ff000000001302370d01ede0ff00e3f0ff000000001302380d00e4f0ff00eee0ff000000001302390d01efe0ff00e5f0ff0000000013023a0d00e6f0ff00f0e0ff0000000013023b0d01f1e0ff00e7f0ff0000000013023c0d00e8f0ff00f2e0ff0000000013
+STEP run=1 index=0 mode=0 channel=40 len=3 hex=00d001
+STEP run=1 index=1 mode=0 channel=41 len=3 hex=00d001
+STEP run=1 index=2 mode=0 channel=42 len=3 hex=00d001
+TONE run=1 index=3 slot=0 permutation=1 pct=dfe0ff i=223 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=3 slot=1 permutation=1 pct=d5f0ff i=213 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=3 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=3 mode=2 channel=40 len=13 hex=01dfe0ff00d5f0ff0000000013
+TONE run=1 index=4 slot=0 permutation=0 pct=d6f0ff i=214 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=4 slot=1 permutation=0 pct=e0e0ff i=224 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=4 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=4 mode=2 channel=41 len=13 hex=00d6f0ff00e0e0ff0000000013
+TONE run=1 index=5 slot=0 permutation=1 pct=e1e0ff i=225 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=5 slot=1 permutation=1 pct=d7f0ff i=215 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=5 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=5 mode=2 channel=42 len=13 hex=01e1e0ff00d7f0ff0000000013
+TONE run=1 index=6 slot=0 permutation=0 pct=d8f0ff i=216 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=6 slot=1 permutation=0 pct=e2e0ff i=226 q=-2 quality=2 extension=0 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=6 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=6 mode=2 channel=44 len=13 hex=00d8f0ff00e2e0ff0200000013
+TONE run=1 index=7 slot=0 permutation=1 pct=e3e0ff i=227 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=7 slot=1 permutation=1 pct=d9f0ff i=217 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=7 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=7 mode=2 channel=45 len=13 hex=01e3e0ff00d9f0ff0000000013
+TONE run=1 index=8 slot=0 permutation=0 pct=daf0ff i=218 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=8 slot=1 permutation=0 pct=e4e0ff i=228 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=8 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=8 mode=2 channel=46 len=13 hex=00daf0ff00e4e0ff0000000013
+TONE run=1 index=9 slot=0 permutation=1 pct=e5e0ff i=229 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=9 slot=1 permutation=1 pct=dbf0ff i=219 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=9 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=9 mode=2 channel=47 len=13 hex=01e5e0ff00dbf0ff0000000013
+TONE run=1 index=10 slot=0 permutation=0 pct=dcf0ff i=220 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=10 slot=1 permutation=0 pct=e6e0ff i=230 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=10 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=10 mode=2 channel=48 len=13 hex=00dcf0ff00e6e0ff0000000013
+TONE run=1 index=11 slot=0 permutation=1 pct=e7e0ff i=231 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=11 slot=1 permutation=1 pct=ddf0ff i=221 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=11 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=11 mode=2 channel=49 len=13 hex=01e7e0ff00ddf0ff0000000013
+TONE run=1 index=12 slot=0 permutation=0 pct=def0ff i=222 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=12 slot=1 permutation=0 pct=e8e0ff i=232 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=12 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=12 mode=2 channel=50 len=13 hex=00def0ff00e8e0ff0000000013
+TONE run=1 index=13 slot=0 permutation=1 pct=e9e0ff i=233 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=13 slot=1 permutation=1 pct=dff0ff i=223 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=13 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=13 mode=2 channel=51 len=13 hex=01e9e0ff00dff0ff0000000013
+TONE run=1 index=14 slot=0 permutation=0 pct=e0f0ff i=224 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=14 slot=1 permutation=0 pct=eae0ff i=234 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=14 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=14 mode=2 channel=52 len=13 hex=00e0f0ff00eae0ff0000000013
+TONE run=1 index=15 slot=0 permutation=1 pct=ebe0ff i=235 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=15 slot=1 permutation=1 pct=e1f0ff i=225 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=15 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=15 mode=2 channel=53 len=13 hex=01ebe0ff00e1f0ff0000000013
+TONE run=1 index=16 slot=0 permutation=0 pct=e2f0ff i=226 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=16 slot=1 permutation=0 pct=ece0ff i=236 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=16 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=16 mode=2 channel=54 len=13 hex=00e2f0ff00ece0ff0000000013
+TONE run=1 index=17 slot=0 permutation=1 pct=ede0ff i=237 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=17 slot=1 permutation=1 pct=e3f0ff i=227 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=17 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=17 mode=2 channel=55 len=13 hex=01ede0ff00e3f0ff0000000013
+TONE run=1 index=18 slot=0 permutation=0 pct=e4f0ff i=228 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=18 slot=1 permutation=0 pct=eee0ff i=238 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=18 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=18 mode=2 channel=56 len=13 hex=00e4f0ff00eee0ff0000000013
+TONE run=1 index=19 slot=0 permutation=1 pct=efe0ff i=239 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=19 slot=1 permutation=1 pct=e5f0ff i=229 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=19 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=19 mode=2 channel=57 len=13 hex=01efe0ff00e5f0ff0000000013
+TONE run=1 index=20 slot=0 permutation=0 pct=e6f0ff i=230 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=20 slot=1 permutation=0 pct=f0e0ff i=240 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=20 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=20 mode=2 channel=58 len=13 hex=00e6f0ff00f0e0ff0000000013
+TONE run=1 index=21 slot=0 permutation=1 pct=f1e0ff i=241 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=21 slot=1 permutation=1 pct=e7f0ff i=231 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=21 slot=2 permutation=1 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+STEP run=1 index=21 mode=2 channel=59 len=13 hex=01f1e0ff00e7f0ff0000000013
+TONE run=1 index=22 slot=0 permutation=0 pct=e8f0ff i=232 q=-1 quality=0 extension=0 quality_ok=1 n_ap=2 path=1 initiator_antenna=1 reflector_antenna=1
+TONE run=1 index=22 slot=1 permutation=0 pct=f2e0ff i=242 q=-2 quality=0 extension=0 quality_ok=1 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+TONE run=1 index=22 slot=2 permutation=0 pct=000000 i=0 q=0 quality=3 extension=1 quality_ok=0 n_ap=2 path=2 initiator_antenna=1 reflector_antenna=2
+STEP run=1 index=22 mode=2 channel=60 len=13 hex=00e8f0ff00f2e0ff0000000013
+SUMMARY run=1 steps=23 mode0=3 mode2=20 empty=0 malformed=0 overflow=0
+READY role=1

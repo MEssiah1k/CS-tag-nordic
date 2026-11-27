@@ -1,0 +1,44 @@
+[
+  {
+    "initiator": "offset 0\r\nACK offset=0\r\nREADY role=0\r\n",
+    "reflector": "offset 0\r\nACK offset=0\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "role initiator\r\nACK role=0 offset=0\r\nREADY role=0\r\n",
+    "reflector": "role reflector\r\nACK role=1 offset=0\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "prefix 3\r\nACK prefix=3\r\nREADY role=0\r\n",
+    "reflector": "prefix 3\r\nACK prefix=3\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "channels 35\r\nACK channels=35\r\nREADY role=0\r\n",
+    "reflector": "channels 35\r\nACK channels=35\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "prefix 3\r\nACK prefix=3\r\nREADY role=0\r\n",
+    "reflector": "prefix 3\r\nACK prefix=3\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "nonce 4660\r\nACK nonce=4660\r\nREADY role=0\r\n",
+    "reflector": "nonce 4660\r\nACK nonce=4660\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "offset 0\r\nACK offset=0\r\nREADY role=0\r\n",
+    "reflector": "offset 0\r\nACK offset=0\r\nREADY role=1\r\n"
+  },
+  {
+    "initiator": "show\r\nCONFIG role=0 offset=0 channels=35 prefix=3 nonce=4660 mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 subevent_us=5000 override=33 no_acl=1\r\nCHANNELS 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74\r\nREADY role=0\r\n",
+    "reflector": "show\r\nCONFIG role=1 offset=0 channels=35 prefix=3 nonce=4660 mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 subevent_us=5000 override=33 no_acl=1\r\nCHANNELS 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74\r\nREADY role=1\r\n"
+  },
+  {
+    "invalid": {
+      "initiator": "offset 999\r\nERROR invalid offset=999\r\nREADY role=0\r\n",
+      "reflector": "offset 999\r\nERROR invalid offset=999\r\nREADY role=1\r\n"
+    },
+    "after": {
+      "initiator": "show\r\nCONFIG role=0 offset=0 channels=35 prefix=3 nonce=4660 mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 subevent_us=5000 override=33 no_acl=1\r\nCHANNELS 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74\r\nREADY role=0\r\n",
+      "reflector": "show\r\nCONFIG role=1 offset=0 channels=35 prefix=3 nonce=4660 mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 subevent_us=5000 override=33 no_acl=1\r\nCHANNELS 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74\r\nREADY role=1\r\n"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "initiator": "COM12",
+  "reflector": "COM10",
+  "offsets": [
+    0
+  ],
+  "repeat": 10,
+  "channels": 35,
+  "prefix": 3,
+  "nonce": 4660,
+  "output": "D:\\cs-test-mode\\full\\captures",
+  "reset": false,
+  "nrfutil": "C:/nrfutil/nrfutil.exe",
+  "serials": "001057777779,001057733221",
+  "swap_test": false
+}

@@ -1,0 +1,38 @@
+{
+  "version_id": "v1_tag_link",
+  "build": "passed",
+  "independent_build": "build/tag-v1",
+  "host_tests": "14 passed",
+  "historical_replay": {
+    "usable_points_per_direction": 0,
+    "execution_pass": true,
+    "ordinary_points_per_direction": 17,
+    "source": "full/captures/20261127-054137-010758/k1-r1",
+    "tag_link_evidence": false
+  },
+  "hardware": {
+    "stability_100_rounds": "pending",
+    "nrfutil_devices": [
+      "001057777779",
+      "001057733221"
+    ],
+    "serial_ports": [
+      "COM12",
+      "COM10"
+    ],
+    "flash": "passed",
+    "off_on_off": "pending",
+    "placement_or_attenuation": "pending",
+    "tag_setup": "pending",
+    "deployment_smoke": {
+      "rounds": 1,
+      "steps_per_endpoint": 23,
+      "target_steps_per_endpoint": 17,
+      "flash_log": "evidence/deployment-flash.log",
+      "tag_state": "unknown",
+      "date": "2026-11-27",
+      "session": "captures/20261127T075908Z-3566c86fd28f",
+      "execution_pass": true
+    }
+  }
+}

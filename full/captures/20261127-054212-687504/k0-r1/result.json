@@ -1,0 +1,21 @@
+{
+  "run": 1001,
+  "offset_mhz": 0,
+  "channels": 35,
+  "execution_pass": true,
+  "validation_errors": [],
+  "distance": {
+    "available": true,
+    "signed_distance_m": 1.1453998210435143,
+    "phase_rmse_rad": 0.04005211382111389,
+    "r_squared": 0.9934139572580486,
+    "slope_rad_per_hz": -4.801161026156794e-08,
+    "accepted_channels": 34,
+    "span_mhz": 34.0,
+    "accuracy_verified": false,
+    "warning": "Experimental PBR fit; no ground truth or calibration.",
+    "rejected_step_indices": [
+      19
+    ]
+  }
+}

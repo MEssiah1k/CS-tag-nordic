@@ -1,0 +1,21 @@
+{
+  "offset_mhz": 1,
+  "channels": 20,
+  "prefix": 3,
+  "nonce": 4660,
+  "antenna": "A1_B1",
+  "tag_shift_hz": 1000000,
+  "timing_us": {
+    "t_ip1": 145,
+    "t_ip2": 145,
+    "t_fcs": 150,
+    "t_pm": 40,
+    "t_sw": 0,
+    "subevent": 5000
+  },
+  "session_id": "20261127T075908Z-3566c86fd28f",
+  "round_id": 1,
+  "tag_state": "unknown",
+  "config_id": "959f51ca7f47f84e053dcc687a07d08b739f97bd8b699c7283e7040511b02c01",
+  "started_at": "2026-11-27T07:59:08.419042+00:00"
+}

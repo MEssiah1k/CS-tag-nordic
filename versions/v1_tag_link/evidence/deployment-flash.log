@@ -1,0 +1,5 @@
+2026-11-27 Asia/Shanghai
+Command: versions/v1_tag_link/flash.ps1
+Targets: 001057777779 (A), 001057733221 (B)
+Result: exit code 0; both program operations and combined reset succeeded.
+nrfutil emitted no console output in this run.
