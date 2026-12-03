@@ -9,10 +9,11 @@ import signal
 import time
 from uuid import uuid4
 
-from cs_data import OFFSET_MHZ, PROFILE, channel_arrays
+from cs_data import OFFSET_MHZ, PROFILE, channel_arrays, endpoint_config
 from replay import ROLES, analyze, operations, save_json
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "configs" / "default.json"
 
 
 def now():
@@ -57,10 +58,11 @@ def configure(folder, ports, config):
     sync = config["sync_channels"]
     arrays = channel_arrays(config["channels"], sync)
     sync_arg = ",".join(map(str, sync))
+    reset_sync = ",".join(map(str, json.loads(DEFAULT_CONFIG.read_bytes())["sync_channels"]))
     commands = (
         dict.fromkeys(ROLES, "show"),
         dict(zip(ROLES, ("role initiator", "role reflector"))),
-        dict.fromkeys(ROLES, "sync-base 30,31,32"),
+        dict.fromkeys(ROLES, f"sync-base {reset_sync}"),
         dict.fromkeys(ROLES, f"channels {config['channels']}"),
         dict.fromkeys(ROLES, f"nonce {config['nonce']}"),
         dict.fromkeys(ROLES, f"sync-base {sync_arg}"),
@@ -77,9 +79,8 @@ def configure(folder, ports, config):
             raise RuntimeError("both DKs must run the V1-mod firmware")
     effective_config = {}
     for index, role in enumerate(ROLES):
-        expected = dict(role=index, offset=index * OFFSET_MHZ, channels=config["channels"],
-                        prefix=0, sync=",".join(map(str, arrays[index][:3])), nonce=config["nonce"],
-                        n_ap=1, antenna="A1_B1", mode0=3, main=2, profile=PROFILE)
+        expected = dict(endpoint_config(index, arrays[index]), nonce=config["nonce"],
+                        n_ap=1, antenna="A1_B1", mode0=3, main=2)
         effective = operations(replies[role], "CONFIG")
         if len(effective) != 1 or any(effective[0].get(key) != value for key, value in expected.items()):
             raise RuntimeError(f"{role}: effective CONFIG mismatch")
@@ -171,7 +172,7 @@ def main():
         parser.error("use distinct ports and 0..2147483647 rounds")
     import serial
 
-    config = json.loads((ROOT / "configs" / "default.json").read_bytes())
+    config = json.loads(DEFAULT_CONFIG.read_bytes())
     try:
         if args.sync_channels is not None:
             config["sync_channels"] = [int(ch) for ch in args.sync_channels.split(",")]

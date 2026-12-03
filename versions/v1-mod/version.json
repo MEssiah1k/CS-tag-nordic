@@ -1,6 +1,6 @@
 {
   "version_id": "v1-mod",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "parent": "v1_tag_link 0.2.0",
   "parent_commit": "d771ffc",
   "sdk": "NCS v3.1.0",
@@ -12,8 +12,8 @@
     "Mode-2"
   ],
   "data_schema_version": 1,
-  "validation_state": "build_and_synthetic_replay_passed_hardware_pending",
+  "validation_state": "build_and_replay_passed_tag_on_hardware_pending",
   "evidence": "evidence/verification.json",
-  "firmware_sha256": "76fe11b0bcd36806b99abfea0e971361159c66217cb3c578d7edd202a8e8bb17",
-  "source_sha256": "6ae7bcbf4fad5440c690f2ac8e2a6933a39d21f9d6ccb5495a7970db6b7644c0"
+  "firmware_sha256": "1cc2b481f25f6c6c8925e495e0ac2ffe6ce032b4b0fb78eca4b3e62aa49cec2a",
+  "source_sha256": "7670ac86ce8c8f6bd34d4da8e4b70cc03236d5b1743ed0b2256e5848ffa23fcd"
 }

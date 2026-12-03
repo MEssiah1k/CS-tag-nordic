@@ -6,10 +6,14 @@ test_quality_and_extension_preserved (test_cs_data.DecodeTests.test_quality_and_
 test_signed_iq_extremes (test_cs_data.DecodeTests.test_signed_iq_extremes) ... ok
 test_checks_base_and_shifted_tuning_limits (test_v1_mod.FullShiftTests.test_checks_base_and_shifted_tuning_limits) ... ok
 test_default_plan_is_shifted_in_every_step (test_v1_mod.FullShiftTests.test_default_plan_is_shifted_in_every_step) ... ok
+test_off_on_off_rejects_an_empty_session (test_v1_mod.FullShiftTests.test_off_on_off_rejects_an_empty_session) ... ok
+test_overlapping_plan_cannot_count_as_isolated_sync (test_v1_mod.FullShiftTests.test_overlapping_plan_cannot_count_as_isolated_sync) ... ok
+test_previous_round_does_not_contribute_sync_success (test_v1_mod.FullShiftTests.test_previous_round_does_not_contribute_sync_success) ... ok
 test_reject_cochannel_first_mode0_step (test_v1_mod.FullShiftTests.test_reject_cochannel_first_mode0_step) ... ok
 test_sync_abort_keeps_controller_evidence_and_idle_state (test_v1_mod.FullShiftTests.test_sync_abort_keeps_controller_evidence_and_idle_state) ... ok
+test_sync_can_succeed_before_later_abort (test_v1_mod.FullShiftTests.test_sync_can_succeed_before_later_abort) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.043s
+Ran 14 tests in 0.265s
 
 OK

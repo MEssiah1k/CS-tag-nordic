@@ -21,7 +21,7 @@
 #define RAW_CAPACITY 4096
 static uint8_t role, count = 20;
 static uint16_t nonce = 0x1234;
-static uint8_t sync_base[MODE0_STEPS] = {30, 31, 32};
+static uint8_t sync_base[MODE0_STEPS] = {30, 32, 34};
 static uint8_t channels[MAX_CHANNELS];
 static unsigned int run_id;
 static bool active, saved, recover;

@@ -1,6 +1,6 @@
 {
   "version_id": "v1-mod",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "date": "2026-12-03",
   "build": {
     "status": "passed",
@@ -9,13 +9,12 @@
     "log": "evidence/build.log"
   },
   "host_tests": {
-    "passed": 10,
-    "scope": "Synthetic UART replay, all 23 channel pairs, rejected co-channel sync, retained NO_CS_SYNC evidence and raw PCT decoding",
+    "passed": 14,
+    "scope": "Synthetic UART replay, full channel plan, overlap and stale round rejection, NO_CS_SYNC retention, incomplete-round handling and raw PCT decoding",
     "log": "evidence/host-tests.log"
   },
   "hardware": {
-    "supported_devices_detected": 0,
-    "flash": "pending",
+    "release_0_2_0_flash": "pending",
     "bidirectional_shifted_mode0_sync": "pending",
     "tag_off_on_off": "pending",
     "mode2_receive_improvement": "unverified"

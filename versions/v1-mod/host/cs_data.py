@@ -27,6 +27,11 @@ def channel_arrays(channels, sync_channels):
     return a, b
 
 
+def endpoint_config(role, array):
+    return dict(profile=PROFILE, role=role, offset=role * OFFSET_MHZ,
+                channels=len(array), prefix=0, sync=",".join(map(str, array[:3])))
+
+
 def fields(line):
     result = {}
     for key, value in re.findall(r"(\w+)=([^\s]+)", line):
@@ -165,12 +170,12 @@ def verify_pair(a, b, channels, sync_channels):
     for key in ("run", "nonce"):
         if ca[key] != cb[key]:
             errors.append("paired_" + key)
-    for config, expected in ((ca, expected_a), (cb, expected_b)):
-        if (config.get("profile") != PROFILE or config["offset"] != expected[0] - expected_a[0]
-                or config["channels"] != channels or config["prefix"] != 0 or config["overflow"]):
-            errors.append("effective_config")
-        if config.get("sync") != ",".join(map(str, expected[:3])):
+    for role, (config, array) in enumerate(((ca, expected_a), (cb, expected_b))):
+        expected = endpoint_config(role, array)
+        if config.get("sync") != expected.pop("sync"):
             errors.append("effective_sync_channels")
+        if any(config.get(key) != value for key, value in expected.items()) or config["overflow"]:
+            errors.append("effective_config")
     for side in (a, b):
         statuses = side["results"]
         if not statuses or statuses[-1]["proc"] != 0:

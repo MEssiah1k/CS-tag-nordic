@@ -1,17 +1,22 @@
 """Exercise complete and aborted paired captures."""
 import csv
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import zlib
 
 from cs_data import channel_arrays
-from replay import analyze
+from compare import compare
+from experiment import DEFAULT_CONFIG
+from replay import analyze, save_json
 
 
-def uart_log(role, channels, *, abort=False, wrong_first_channel=False):
+def uart_log(role, channels, *, abort=False, abort_after_sync=False, wrong_first_channel=False):
     sync = ",".join(map(str, channels[:3]))
-    steps = [] if abort else [(0, ch) for ch in channels[:3]] + [(2, ch) for ch in channels]
+    mode0_steps = [] if abort else [(0, ch) for ch in channels[:3]]
+    mode2_steps = [] if abort or abort_after_sync else [(2, ch) for ch in channels]
+    steps = mode0_steps + mode2_steps
     if wrong_first_channel:
         steps[0] = (0, steps[0][1] - 1)
     raw = bytearray()
@@ -30,16 +35,17 @@ def uart_log(role, channels, *, abort=False, wrong_first_channel=False):
                 "quality=3 extension=2 quality_ok=0",
             ]
     sub_reason = "NO_CS_SYNC" if abort else "NONE"
+    aborted = abort or abort_after_sync
     return "\n".join([
         *(f"{op} run=1 err=0" for op in ("START_RETURN", "WAIT_RESULT", "STOP_RETURN", "WAIT_END")),
         f"CAPTURE run=1 role={role} offset={role} channels=20 prefix=0 nonce=4660 sync={sync} "
         f"events=1 bytes={len(raw)} overflow=0 profile=v1-mod",
-        f"RESULT run=1 event=0 steps={len(steps)} proc={15 if abort else 0} sub={15 if abort else 0} "
-        f"proc_abort=0 sub_abort={2 if abort else 0} abort_step={0 if abort else 255} n_ap=1 "
+        f"RESULT run=1 event=0 steps={len(steps)} proc={15 if aborted else 0} sub={15 if aborted else 0} "
+        f"proc_abort=0 sub_abort={2 if abort else 0} abort_step={len(steps) if aborted else 255} n_ap=1 "
         f"ref_power=-41 freq_comp_raw=32412 sub_reason={sub_reason}",
         f"RAW run=1 event=0 bytes={len(raw)} crc32={zlib.crc32(raw):08x} hex={raw.hex()}",
         *records,
-        f"SUMMARY run=1 steps={len(steps)} mode0={0 if abort else 3} mode2={0 if abort else 20} "
+        f"SUMMARY run=1 steps={len(steps)} mode0={len(mode0_steps)} mode2={len(mode2_steps)} "
         "empty=0 malformed=0 overflow=0",
         f"READY role={role}",
         "",
@@ -47,15 +53,17 @@ def uart_log(role, channels, *, abort=False, wrong_first_channel=False):
 
 
 class FullShiftTests(unittest.TestCase):
-    def run_capture(self, *, abort=False, wrong_first_channel=False):
-        config = dict(session_id="fixture", round_id=1, offset_mhz=1, prefix=0, channels=20,
-                      sync_channels=[30, 31, 32], nonce=4660, tag_state="off" if abort else "on")
+    def run_capture(self, *, abort=False, abort_after_sync=False, wrong_first_channel=False,
+                    round_id=1, sync_channels=None):
+        config = dict(session_id="fixture", round_id=round_id, offset_mhz=1, prefix=0, channels=20,
+                      sync_channels=sync_channels or json.loads(DEFAULT_CONFIG.read_bytes())["sync_channels"],
+                      nonce=4660, tag_state="off" if abort else "on")
         plans = channel_arrays(20, config["sync_channels"])
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             for role, name in enumerate(("initiator", "reflector")):
                 (root / f"{name}.log").write_text(
-                    uart_log(role, plans[role], abort=abort,
+                    uart_log(role, plans[role], abort=abort, abort_after_sync=abort_after_sync,
                              wrong_first_channel=role == 1 and wrong_first_channel), encoding="utf-8")
             execution, report = analyze(root, config, root)
             with (root / "steps.csv").open(encoding="utf-8-sig", newline="") as stream:
@@ -63,12 +71,14 @@ class FullShiftTests(unittest.TestCase):
             return execution, report, steps
 
     def test_default_plan_is_shifted_in_every_step(self):
-        a, b = channel_arrays(20, (30, 31, 32))
-        self.assertEqual(a, (30, 31, 32) + tuple(range(43, 60)))
-        self.assertEqual(b, (31, 32, 33) + tuple(range(44, 61)))
+        a, b = channel_arrays(20, json.loads(DEFAULT_CONFIG.read_bytes())["sync_channels"])
+        self.assertEqual(a, (30, 32, 34) + tuple(range(43, 60)))
+        self.assertEqual(b, (31, 33, 35) + tuple(range(44, 61)))
         execution, report, steps = self.run_capture()
         self.assertTrue(execution["execution_pass"], execution["errors"])
         self.assertTrue(report["all_mode0_aa_ok"])
+        self.assertEqual(report["mode0_overlap_channels"], [])
+        self.assertTrue(report["isolated_mode0_aa_ok"])
         self.assertEqual(len(steps), 46)
         self.assertEqual({row["delta_hz"] for row in steps}, {"1000000"})
         for direction in report["directions"].values():
@@ -78,6 +88,26 @@ class FullShiftTests(unittest.TestCase):
         execution, report, _ = self.run_capture(wrong_first_channel=True)
         self.assertIn("channel_or_index", execution["errors"])
         self.assertFalse(report["all_mode0_aa_ok"])
+        self.assertFalse(report["directions"])
+
+    def test_overlapping_plan_cannot_count_as_isolated_sync(self):
+        execution, report, _ = self.run_capture(sync_channels=[30, 31, 32])
+        self.assertTrue(execution["execution_pass"], execution["errors"])
+        self.assertTrue(report["all_mode0_aa_ok"])
+        self.assertEqual(report["mode0_overlap_channels"], [31, 32])
+        self.assertFalse(report["isolated_mode0_aa_ok"])
+
+    def test_previous_round_does_not_contribute_sync_success(self):
+        execution, report, _ = self.run_capture(round_id=2)
+        self.assertFalse(execution["execution_pass"])
+        self.assertFalse(report["all_mode0_aa_ok"])
+        self.assertEqual(report["mode0"], {"initiator": [], "reflector": []})
+        self.assertEqual(report["controller"], {})
+
+    def test_sync_can_succeed_before_later_abort(self):
+        execution, report, _ = self.run_capture(abort_after_sync=True)
+        self.assertFalse(execution["execution_pass"])
+        self.assertTrue(report["all_mode0_aa_ok"])
         self.assertFalse(report["directions"])
 
     def test_sync_abort_keeps_controller_evidence_and_idle_state(self):
@@ -95,6 +125,22 @@ class FullShiftTests(unittest.TestCase):
                 channel_arrays(20, sync)
         a, b = channel_arrays(20, (30, 31, 60))
         self.assertEqual((a[2], b[2]), (60, 61))
+
+    def test_off_on_off_rejects_an_empty_session(self):
+        keys = ("version_id", "schema_version", "config_id", "declared_firmware_sha256",
+                "initiator_serial", "reflector_serial", "tag_hw_id", "placement", "setup_notes",
+                "calibration_id", "source_sha256")
+        with TemporaryDirectory() as tmp:
+            sessions = []
+            for index, state in enumerate(("off", "on", "off")):
+                folder = Path(tmp) / str(index)
+                folder.mkdir()
+                save_json(folder / "session.json",
+                          dict.fromkeys(keys, "fixture") | dict(tag_state=state, attempted=0,
+                                                               completed=0, started_at=index, ended_at=index))
+                sessions.append(folder)
+            with self.assertRaisesRegex(ValueError, "no captured rounds"):
+                compare(sessions)
 
 
 if __name__ == "__main__":

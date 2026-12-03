@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-from cs_data import OFFSET_MHZ, channel_arrays, decode_capture, fields, verify_pair
+from cs_data import OFFSET_MHZ, channel_arrays, decode_capture, endpoint_config, fields, verify_pair
 
 ROLES = ("initiator", "reflector")
 
@@ -41,10 +41,12 @@ def analyze(folder, config, output, transport_error=None):
     if config["offset_mhz"] != OFFSET_MHZ or config["prefix"] != 0:
         raise ValueError("V1-mod capture must request a full +1 MHz offset")
     a_plan, b_plan = channel_arrays(count, sync)
+    sync_overlap = sorted(set(a_plan[:3]).intersection(b_plan[:3]))
     expected_pairs = list(zip(a_plan[:3] + a_plan, b_plan[:3] + b_plan))
     mode0 = {role: [] for role in ROLES}
     controller = {}
-    for role in ROLES:
+    sync_captures = set()
+    for role_index, (role, plan) in enumerate(zip(ROLES, (a_plan, b_plan))):
         try:
             text = (folder / f"{role}.log").read_text(encoding="utf-8")
             ready = text.rstrip().splitlines()
@@ -55,6 +57,10 @@ def analyze(folder, config, output, transport_error=None):
             side, binaries = decode_capture(text)
             sides[role] = side
             controller[role] = side["results"]
+            expected = dict(endpoint_config(role_index, plan), run=run, nonce=config["nonce"], overflow=0)
+            if (all(side["config"].get(key) == value for key, value in expected.items())
+                    and side["operations"]["START_RETURN"] == [{"run": run, "err": 0}]):
+                sync_captures.add(role)
             save_json(output / f"{role}.json", side)
             for event, raw in enumerate(binaries):
                 (output / f"{role}-event{event}.bin").write_bytes(raw)
@@ -71,9 +77,11 @@ def analyze(folder, config, output, transport_error=None):
                 if step["mode"] == 0:
                     sample = step.get("mode0", {})
                     rssi = sample.get("rssi")
-                    mode0[role].append(dict(channel=step["channel"], nominal_mhz=step["nominal_mhz"],
-                                            aa=sample.get("aa"),
-                                            rssi_dbm=rssi if rssi is not None and -127 <= rssi <= 20 else None))
+                    if role in sync_captures:
+                        mode0[role].append(dict(
+                            channel=step["channel"], nominal_mhz=step["nominal_mhz"],
+                            aa=sample.get("aa"),
+                            rssi_dbm=rssi if rssi is not None and -127 <= rssi <= 20 else None))
                     row.update({f"mode0_{key}": value for key, value in sample.items()})
                 steps.append(row)
                 tones.extend(dict(pair, n_ap=1, initiator_antenna=1, reflector_antenna=1, **tone)
@@ -111,7 +119,10 @@ def analyze(folder, config, output, transport_error=None):
     )
     report = dict(round_id=run, tag_state=config["tag_state"], execution_pass=not errors,
                   all_mode0_aa_ok=all_sync_aa_ok,
-                  evidence_status="pending_rf_validation", mode0=mode0, controller=controller,
+                  mode0_overlap_channels=sync_overlap,
+                  isolated_mode0_aa_ok=all_sync_aa_ok and not sync_overlap,
+                  evidence_status="pending_rf_validation", mode0=mode0,
+                  controller={role: controller[role] for role in ROLES if role in sync_captures},
                   directions={})
     if not errors:
         for role, direction in zip(ROLES, ("B_to_A", "A_to_B")):

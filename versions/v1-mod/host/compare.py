@@ -40,6 +40,8 @@ def compare(folders):
     phases = []
     for session, folder in zip(sessions, folders):
         reports = [read(path) for path in sorted(folder.glob("round-*/tag-link.json"))]
+        if not reports:
+            raise ValueError(f"session contains no captured rounds: {folder}")
         valid = [report for report in reports if report["execution_pass"]]
         if (len(reports) != session["attempted"] or len(valid) != session["completed"]
                 or [report["round_id"] for report in reports] != list(range(1, len(reports) + 1))
@@ -58,12 +60,13 @@ def compare(folders):
         phases.append(dict(session_id=session["session_id"], tag_state=session["tag_state"],
                            state=session["state"], attempted=len(reports), completed=len(valid),
                            all_mode0_aa_ok_rounds=sum(report["all_mode0_aa_ok"] for report in reports),
+                           isolated_mode0_aa_ok_rounds=sum(report["isolated_mode0_aa_ok"] for report in reports),
                            no_cs_sync_rounds={
                                role: sum(any(event["sub_reason"] == "NO_CS_SYNC" for event in
                                              report["controller"].get(role, [])) for report in reports)
                                for role in ("initiator", "reflector")
                            },
-                           completion_fraction=len(valid) / len(reports) if reports else None,
+                           completion_fraction=len(valid) / len(reports),
                            mode0_by_channel=mode0_by_channel(reports), directions=directions))
     return dict(evidence_status="pending_rf_validation", phases=phases)
 
