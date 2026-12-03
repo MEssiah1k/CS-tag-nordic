@@ -1,0 +1,19 @@
+{
+  "version_id": "v1-mod",
+  "revision": "0.1.0",
+  "parent": "v1_tag_link 0.2.0",
+  "parent_commit": "d771ffc",
+  "sdk": "NCS v3.1.0",
+  "sdk_nrf_commit": "6c6e5b32496eb7203f4c52ae9b3575949eab522e",
+  "zephyr_commit": "1612683d4010b571be79f21d86edf683aac37679",
+  "frequency_offset_hz": 1000000,
+  "offset_applies_to": [
+    "Mode-0",
+    "Mode-2"
+  ],
+  "data_schema_version": 1,
+  "validation_state": "build_and_synthetic_replay_passed_hardware_pending",
+  "evidence": "evidence/verification.json",
+  "firmware_sha256": "76fe11b0bcd36806b99abfea0e971361159c66217cb3c578d7edd202a8e8bb17",
+  "source_sha256": "6ae7bcbf4fad5440c690f2ac8e2a6933a39d21f9d6ccb5495a7970db6b7644c0"
+}
