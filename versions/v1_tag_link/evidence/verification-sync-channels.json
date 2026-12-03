@@ -1,0 +1,30 @@
+{
+  "version_id": "v1_tag_link",
+  "revision": "0.2.0",
+  "date": "2026-12-02",
+  "build": {
+    "status": "passed",
+    "board": "nrf54l15dk/nrf54l15/cpuapp",
+    "sdk": "NCS v3.1.0",
+    "log": "evidence/build-sync-channels.log"
+  },
+  "host_tests": {
+    "passed": 17,
+    "log": "evidence/host-tests-sync-channels.log"
+  },
+  "historical_replay": {
+    "input": "evidence/historical-replay-input",
+    "sync_channels": [40, 41, 42],
+    "execution_pass": true,
+    "ordinary_points_per_direction": 17,
+    "usable_points_per_direction": 0
+  },
+  "hardware": {
+    "supported_devices_detected": 0,
+    "flash": "pending",
+    "sync_channel_comparison": "pending",
+    "tag_off_on_off": "pending",
+    "receiver_gain_behavior": "unverified"
+  },
+  "previous_revision_evidence": "evidence/verification.json"
+}

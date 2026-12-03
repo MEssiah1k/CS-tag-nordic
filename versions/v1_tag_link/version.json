@@ -1,6 +1,6 @@
 {
   "version_id": "v1_tag_link",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "parent": "full",
   "parent_source_sha256": "bb099b2c58c2f66cb6d998ade674e957adcb6bc8b2689b6746b3fc04a6e1260e",
   "sdk": "NCS v3.1.0",
@@ -8,8 +8,8 @@
   "zephyr_commit": "1612683d4010b571be79f21d86edf683aac37679",
   "frequency_offset_hz": 1000000,
   "data_schema_version": 1,
-  "firmware_sha256": "7954f6ecf1a494318f7a9851f01181579ff3b7c37cfc7f02a05300fb197337bb",
-  "validation_state": "deployment_passed_rf_pending",
-  "evidence": "evidence/verification.json",
-  "source_sha256": "644b7b93ad2895265a85395f303c6c3865737969a731403779add8a3d0027abd"
+  "firmware_sha256": "94a112f6c4b110117436cb4b58ad1586bd9b5bc2f10c61eebdb3e66f2dce78ee",
+  "validation_state": "build_and_replay_passed_hardware_pending",
+  "evidence": "evidence/verification-sync-channels.json",
+  "source_sha256": "1d88ab67fc45b8b48b73eec868bbc04a5513750d5fd01dc0cf247b7d80eea8b3"
 }

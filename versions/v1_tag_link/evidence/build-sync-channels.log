@@ -1,0 +1,19 @@
+[1/7] Building C object CMakeFiles/app.dir/src/main.c.obj
+[2/7] Linking C static library app\libapp.a
+[3/7] Linking C executable zephyr\zephyr_pre0.elf
+[4/7] Generating linker.cmd
+[5/7] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[6/7] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[7/7] Linking C executable zephyr\zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      217364 B      1428 KB     14.86%
+             RAM:       50440 B       188 KB     26.20%
+
+        IDT_LIST:          0 GB        32 KB      0.00%
+
+Generating files from D:/cs-test-mode/build/tag-v1/firmware/zephyr/zephyr.elf for board: nrf54l15dk
+[0/5] Performing build step for 'firmware'
+[2/5] No install step for 'firmware'
+[3/5] Completed 'firmware'
+[4/5] cmd.exe /C "cd /D D:\cs-test-mode\build\tag-v1\_sysbuild && D:\cs-test-mode\ncs\toolchains\b8b84efebd\opt\bin\cmake.exe -E true"
+[5/5] Generating ../merged.hex

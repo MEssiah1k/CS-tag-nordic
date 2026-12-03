@@ -9,6 +9,29 @@ import math
 import re
 import zlib
 
+LEGACY_SYNC_CHANNELS = (40, 41, 42)
+
+
+def channel_arrays(channels, prefix, offset, sync_channels):
+    sync = tuple(sync_channels)
+    if len(sync) != 3 or any(type(ch) is not int for ch in sync) or len(set(sync)) != 3:
+        raise ValueError("sync_channels must contain three distinct CS channel indices")
+    if not 15 <= channels <= 35 or not 3 <= prefix <= channels:
+        raise ValueError("expected 15..35 channels and a common prefix of 3..channels")
+    a = sync + tuple(range(43, 40 + channels))
+    b = a[:prefix] + tuple(ch + offset for ch in a[prefix:])
+    for array in (a, b):
+        if any(not 2 <= ch <= 76 or 23 <= ch <= 25 for ch in array):
+            raise ValueError("channel array contains a reserved or out-of-range CS channel")
+        if set(sync).intersection(array[3:]):
+            raise ValueError("sync_channels overlap the remaining channels")
+    return a, b
+
+
+def capture_sync(config):
+    sync = config.get("sync")
+    return LEGACY_SYNC_CHANNELS if sync is None else tuple(map(int, sync.split(",")))
+
 
 def fields(line):
     result = {}
@@ -139,9 +162,13 @@ def decode_capture(text):
                             ("START_RETURN", "WAIT_RESULT", "STOP_RETURN", "WAIT_END")}), binaries
 
 
-def verify_pair(a, b, offset, channels=20, prefix=3, operations=True):
+def verify_pair(a, b, offset, channels=20, prefix=3, operations=True, *, sync_channels=None):
     errors = []
     ca, cb = a["config"], b["config"]
+    sync = capture_sync(ca) if sync_channels is None else tuple(sync_channels)
+    expected_a, expected_b = channel_arrays(channels, prefix, offset, sync)
+    if capture_sync(ca) != sync or capture_sync(cb) != sync:
+        errors.append("effective_sync_channels")
     if ca["role"] != 0 or cb["role"] != 1:
         errors.append("roles")
     for key in ("run", "nonce", "channels", "prefix"):
@@ -173,12 +200,9 @@ def verify_pair(a, b, offset, channels=20, prefix=3, operations=True):
             errors.append("Step_sequence")
     sa, sb = a["steps"], b["steps"]
     if len(sa) == len(sb):
-        for index, (x, y) in enumerate(zip(sa, sb)):
-            # Mode-0 and Mode-2 independently start at array index zero.
-            array_index = index if index < 3 else index - 3
-            expected_a = 40 + array_index
-            expected_b = expected_a + (offset if index >= 3 + prefix else 0)
-            if (x["channel"] != expected_a or y["channel"] != expected_b
+        # Mode-0 and Mode-2 independently start at array index zero.
+        for x, y, ch_a, ch_b in zip(sa, sb, expected_a[:3] + expected_a, expected_b[:3] + expected_b):
+            if (x["channel"] != ch_a or y["channel"] != ch_b
                     or x["index"] != y["index"] or x["mode"] != y["mode"]):
                 errors.append("channel_or_index")
                 break

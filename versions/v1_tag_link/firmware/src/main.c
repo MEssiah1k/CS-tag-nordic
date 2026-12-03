@@ -15,17 +15,20 @@
 #include <errno.h>
 
 #define MAX_CHANNELS 35
+#define MODE0_STEPS 3
 #define MAX_EVENTS 8
 #define RAW_CAPACITY 4096
 static uint8_t role, count = 20, prefix = 3;
 static int offset;
 static uint16_t nonce = 0x1234;
+static uint8_t sync_channels[MODE0_STEPS] = {30, 31, 32};
 static uint8_t channels[MAX_CHANNELS];
 static unsigned int run_id;
 static bool active, saved, recover;
 static uint8_t saved_role, saved_count, saved_prefix;
 static int saved_offset;
 static uint16_t saved_nonce;
+static uint8_t saved_sync_channels[MODE0_STEPS];
 static uint8_t raw[RAW_CAPACITY];
 static unsigned int used, events, overflow, step_index, n0, n2, empty, malformed;
 static struct {
@@ -35,31 +38,46 @@ static struct {
 K_SEM_DEFINE(results, 0, 1);
 K_SEM_DEFINE(ended, 0, 1);
 
-static bool make_channels(uint8_t r, int k, unsigned int n, unsigned int common)
+static bool valid_channel(long channel)
 {
-	if (n < 15 || n > MAX_CHANNELS || common < 3 || common > n ||
+	return channel >= 2 && channel <= 76 && (channel < 23 || channel > 25);
+}
+
+static bool make_channels(uint8_t r, int k, unsigned int n, unsigned int common,
+			  const uint8_t sync[MODE0_STEPS])
+{
+	if (n < 15 || n > MAX_CHANNELS || common < MODE0_STEPS || common > n ||
 	    k < -78 || k > 78 || (!r && k != 0)) {
 		return false;
 	}
+	uint8_t candidate[MAX_CHANNELS];
 	for (unsigned int j = 0; j < n; j++) {
-		int c = 40 + j + ((r && j >= common) ? k : 0);
-		if (c < 2 || c > 76 || (c >= 23 && c <= 25)) {
+		int base = 40 + j;
+		int c = j < MODE0_STEPS ? sync[j] : base + ((r && j >= common) ? k : 0);
+		if (!valid_channel(c)) {
 			return false;
 		}
+		/* The prefix must work on both sides, including when role resets k to zero. */
+		unsigned int previous_sync = j < MODE0_STEPS ? j : MODE0_STEPS;
+		for (unsigned int i = 0; i < previous_sync; i++) {
+			if (c == sync[i] || (j >= MODE0_STEPS && base == sync[i])) {
+				return false;
+			}
+		}
+		candidate[j] = c;
 	}
-	for (unsigned int j = 0; j < n; j++) {
-		channels[j] = 40 + j + ((r && j >= common) ? k : 0);
-	}
+	memcpy(channels, candidate, n);
 	return true;
 }
 
 static void show(void)
 {
-	printk("CONFIG role=%u offset=%d channels=%u prefix=%u nonce=%u "
+	printk("CONFIG role=%u offset=%d channels=%u prefix=%u nonce=%u sync=%u,%u,%u "
 	       "mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 "
 	       "t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 "
 	       "subevent_us=5000 override=33 no_acl=1\n",
-	       role, offset, count, prefix, nonce);
+	       role, offset, count, prefix, nonce, sync_channels[0], sync_channels[1],
+	       sync_channels[2]);
 	printk("CHANNELS");
 	for (unsigned int j = 0; j < count; j++) {
 		printk(" %u", channels[j]);
@@ -191,10 +209,11 @@ static void dump(void)
 		return;
 	}
 	step_index = n0 = n2 = empty = malformed = 0;
-	printk("CAPTURE run=%u role=%u offset=%d channels=%u prefix=%u nonce=%u "
+	printk("CAPTURE run=%u role=%u offset=%d channels=%u prefix=%u nonce=%u sync=%u,%u,%u "
 	       "events=%u bytes=%u overflow=%u\n",
 	       run_id, saved_role, saved_offset, saved_count, saved_prefix,
-	       saved_nonce, events, used, overflow);
+	       saved_nonce, saved_sync_channels[0], saved_sync_channels[1],
+	       saved_sync_channels[2], events, used, overflow);
 	for (unsigned int e = 0; e < events; e++) {
 		const struct bt_conn_le_cs_subevent_result *r = &capture[e].result;
 		uint8_t *data = raw + capture[e].start;
@@ -255,13 +274,14 @@ static void run_test(unsigned int id)
 	saved_count = count;
 	saved_prefix = prefix;
 	saved_nonce = nonce;
+	memcpy(saved_sync_channels, sync_channels, sizeof(saved_sync_channels));
 	saved = false;
 	k_sem_reset(&results);
 	k_sem_reset(&ended);
 	p.main_mode = BT_CONN_LE_CS_MAIN_MODE_2;
 	p.sub_mode = BT_CONN_LE_CS_SUB_MODE_UNUSED;
 	p.main_mode_repetition = 0;
-	p.mode_0_steps = 3;
+	p.mode_0_steps = MODE0_STEPS;
 	p.role = role ? BT_CONN_LE_CS_ROLE_REFLECTOR : BT_CONN_LE_CS_ROLE_INITIATOR;
 	p.rtt_type = BT_CONN_LE_CS_RTT_TYPE_AA_ONLY;
 	p.cs_sync_phy = BT_CONN_LE_CS_SYNC_1M_PHY;
@@ -311,6 +331,27 @@ static bool number(const char *text, long *value)
 	return !errno && end != text && *end == '\0';
 }
 
+static bool set_sync(const char *text)
+{
+	uint8_t candidate[MODE0_STEPS];
+	for (unsigned int j = 0; j < MODE0_STEPS; j++) {
+		char *end;
+		errno = 0;
+		long channel = strtol(text, &end, 10);
+		char delimiter = j + 1 == MODE0_STEPS ? '\0' : ',';
+		if (errno || end == text || *end != delimiter || !valid_channel(channel)) {
+			return false;
+		}
+		candidate[j] = channel;
+		text = end + 1;
+	}
+	if (!make_channels(role, offset, count, prefix, candidate)) {
+		return false;
+	}
+	memcpy(sync_channels, candidate, sizeof(sync_channels));
+	return true;
+}
+
 int main(void)
 {
 	printk("CS_MODE2_FULL version=2 no_acl=1\n");
@@ -329,7 +370,7 @@ int main(void)
 		printk("ERROR callback_register=%d\n", err);
 		return 0;
 	}
-	make_channels(role, offset, count, prefix);
+	make_channels(role, offset, count, prefix, sync_channels);
 	console_getline_init();
 	show();
 	while (true) {
@@ -357,8 +398,15 @@ int main(void)
 			   (!strcmp(arg, "initiator") || !strcmp(arg, "reflector"))) {
 			role = !strcmp(arg, "reflector");
 			offset = 0;
-			make_channels(role, offset, count, prefix);
+			make_channels(role, offset, count, prefix, sync_channels);
 			printk("ACK role=%u offset=0\n", role);
+		} else if (!strcmp(line, "sync") && arg) {
+			if (set_sync(arg)) {
+				printk("ACK sync=%u,%u,%u\n", sync_channels[0],
+				       sync_channels[1], sync_channels[2]);
+			} else {
+				printk("ERROR invalid_sync\n");
+			}
 		} else if (arg && number(arg, &value) &&
 			   (!strcmp(line, "offset") || !strcmp(line, "channels") ||
 			    !strcmp(line, "prefix") || !strcmp(line, "nonce"))) {
@@ -368,21 +416,22 @@ int main(void)
 				if (ok) nonce = value;
 			} else if (!strcmp(line, "offset")) {
 				ok = value >= -78 && value <= 78 &&
-				     make_channels(role, value, count, prefix);
+				     make_channels(role, value, count, prefix, sync_channels);
 				if (ok) offset = value;
 			} else if (!strcmp(line, "channels")) {
 				ok = value >= 15 && value <= MAX_CHANNELS &&
-				     make_channels(role, offset, value, prefix);
+				     make_channels(role, offset, value, prefix, sync_channels);
 				if (ok) count = value;
 			} else {
 				ok = value >= 3 && value <= count &&
-				     make_channels(role, offset, count, value);
+				     make_channels(role, offset, count, value, sync_channels);
 				if (ok) prefix = value;
 			}
 			printk("%s %s=%ld\n", ok ? "ACK" : "ERROR invalid", line, value);
 		} else {
 			printk("HELP role initiator|reflector; offset <MHz>; channels <15..35>; "
-			       "prefix <3..channels>; nonce <0..65535>; run [id]; show; dump; stop\n");
+			       "prefix <3..channels>; sync <ch1,ch2,ch3>; nonce <0..65535>; "
+			       "run [id]; show; dump; stop\n");
 		}
 	}
 	return 0;

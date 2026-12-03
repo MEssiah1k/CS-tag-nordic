@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-from cs_data import decode_capture, fields, verify_pair
+from cs_data import LEGACY_SYNC_CHANNELS, channel_arrays, decode_capture, fields, verify_pair
 
 ROLES = ("initiator", "reflector")
 
@@ -38,6 +38,10 @@ def analyze(folder, config, output, transport_error=None):
     sides, steps, tones, idle = {}, [], [], {}
     run = config["round_id"]
     offset, count, prefix = (config[key] for key in ("offset_mhz", "channels", "prefix"))
+    sync = config.get("sync_channels", LEGACY_SYNC_CHANNELS)
+    a_plan, b_plan = channel_arrays(count, prefix, offset, sync)
+    expected_pairs = list(zip(a_plan[:3] + a_plan, b_plan[:3] + b_plan))
+    mode0 = {role: [] for role in ROLES}
     for role in ROLES:
         try:
             text = (folder / f"{role}.log").read_text(encoding="utf-8")
@@ -54,16 +58,23 @@ def analyze(folder, config, output, transport_error=None):
             for step in side["steps"]:
                 index = step["index"]
                 tag_step = step["mode"] == 2 and index >= 3 + prefix
-                channel_a = 40 + (index if index < 3 else index - 3)
-                channel_b = channel_a + (offset if tag_step else 0)
+                channel_a, channel_b = expected_pairs[index] if index < len(expected_pairs) else (None, None)
                 pair = dict(session_id=config["session_id"], round_id=run, role=role,
                             index=index, channel=step["channel"],
                             nominal_frequency_hz=step["nominal_mhz"] * 1000000,
                             expected_a_channel=channel_a, expected_b_channel=channel_b,
-                            expected_delta_hz=(channel_b-channel_a)*1000000,
+                            expected_delta_hz=(channel_b-channel_a)*1000000 if channel_a is not None else None,
                             common_prefix=step["mode"] == 2 and not tag_step)
-                steps.append(dict(pair, **{k: v for k, v in step.items()
-                                           if k not in ("tones", "mode0", "channel", "index")}))
+                row = dict(pair, **{k: v for k, v in step.items()
+                                    if k not in ("tones", "mode0", "channel", "index")})
+                if step["mode"] == 0:
+                    sample = step.get("mode0", {})
+                    rssi = sample.get("rssi")
+                    mode0[role].append(dict(channel=step["channel"], nominal_mhz=step["nominal_mhz"],
+                                            aa=sample.get("aa"),
+                                            rssi_dbm=rssi if rssi is not None and -127 <= rssi <= 20 else None))
+                    row.update({f"mode0_{key}": value for key, value in sample.items()})
+                steps.append(row)
                 tones.extend(dict(pair, n_ap=1, initiator_antenna=1, reflector_antenna=1, **tone)
                              for tone in step["tones"])
             if side["config"]["run"] != run or side["config"]["nonce"] != config["nonce"]:
@@ -75,7 +86,8 @@ def analyze(folder, config, output, transport_error=None):
             errors.append(f"{role}: {exc}")
     if all(role in sides for role in ROLES):
         try:
-            errors.extend(verify_pair(*(sides[role] for role in ROLES), offset, count, prefix))
+            errors.extend(verify_pair(*(sides[role] for role in ROLES), offset, count, prefix,
+                                      sync_channels=sync))
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(f"paired capture metadata: {exc}")
         step_pairs = zip(*(sides[role]["steps"] for role in ROLES))
@@ -93,7 +105,7 @@ def analyze(folder, config, output, transport_error=None):
                      transport_error=transport_error)
     save_json(output / "execution.json", execution)
     report = dict(round_id=run, tag_state=config["tag_state"], execution_pass=not errors,
-                  evidence_status="pending_rf_validation", directions={})
+                  evidence_status="pending_rf_validation", mode0=mode0, directions={})
     if not errors:
         for role, direction in zip(ROLES, ("B_to_A", "A_to_B")):
             samples = [row for row in tones if row["role"] == role and row.get("delta_hz") == 1000000

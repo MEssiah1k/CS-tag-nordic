@@ -9,6 +9,7 @@ import signal
 import time
 from uuid import uuid4
 
+from cs_data import LEGACY_SYNC_CHANNELS, channel_arrays
 from replay import ROLES, analyze, operations, save_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,29 +54,41 @@ def exchange(folder, ports, commands, delay=0, timeout=15, response=None):
 
 
 def configure(folder, ports, config):
+    sync = config["sync_channels"]
+    arrays = channel_arrays(config["channels"], config["prefix"], config["offset_mhz"], sync)
+    sync_arg = ",".join(map(str, sync))
     commands = (
         dict.fromkeys(ROLES, "show"),
         dict(zip(ROLES, ("role initiator", "role reflector"))),
+        dict.fromkeys(ROLES, "sync " + ",".join(map(str, LEGACY_SYNC_CHANNELS))),
         dict.fromkeys(ROLES, "prefix 3"),
         dict.fromkeys(ROLES, f"channels {config['channels']}"),
         dict.fromkeys(ROLES, f"prefix {config['prefix']}"),
         dict.fromkeys(ROLES, f"nonce {config['nonce']}"),
-        {"reflector": "offset 1"},
+        dict.fromkeys(ROLES, f"sync {sync_arg}"),
+        {"reflector": f"offset {config['offset_mhz']}"},
         dict.fromkeys(ROLES, "show"),
     )
     for index, pair in enumerate(commands):
         path = folder / "controls" / f"{index:02d}"
         path.mkdir(parents=True)
-        replies = exchange(path, ports, pair, response="CONFIG" if index in (0, 7) else "ACK")
+        replies = exchange(path, ports, pair, response="CONFIG" if index in (0, len(commands) - 1) else "ACK")
         if any("ERROR" in text or "HELP" in text for text in replies.values()):
             raise RuntimeError(f"configuration rejected: {pair}")
+    effective_config = {}
     for index, role in enumerate(ROLES):
-        expected = dict(role=index, offset=index, channels=config["channels"], prefix=config["prefix"],
-                        nonce=config["nonce"], n_ap=1, antenna="A1_B1", mode0=3, main=2)
+        expected = dict(role=index, offset=index * config["offset_mhz"], channels=config["channels"],
+                        prefix=config["prefix"], sync=sync_arg, nonce=config["nonce"], n_ap=1,
+                        antenna="A1_B1", mode0=3, main=2)
         effective = operations(replies[role], "CONFIG")
         if len(effective) != 1 or any(effective[0].get(key) != value for key, value in expected.items()):
             raise RuntimeError(f"{role}: effective CONFIG mismatch")
-    return {role: operations(replies[role], "CONFIG")[0] for role in ROLES}
+        channel_lines = [line.split()[1:] for line in replies[role].splitlines()
+                         if line.startswith("CHANNELS ")]
+        if channel_lines != [list(map(str, arrays[index]))]:
+            raise RuntimeError(f"{role}: effective CHANNELS mismatch")
+        effective_config[role] = dict(effective[0], channel_array=list(arrays[index]))
+    return effective_config
 
 
 def recover(folder, ports, idle):
@@ -144,6 +157,7 @@ def main():
     parser.add_argument("--initiator-serial", default="001057777779")
     parser.add_argument("--reflector-serial", default="001057733221")
     parser.add_argument("--rounds", type=int, default=0, help="0 runs until Ctrl+C")
+    parser.add_argument("--sync-channels", metavar="CH1,CH2,CH3", help="override the three Mode-0 channels")
     parser.add_argument("--tag-state", required=True, choices=("off", "on", "unknown"))
     parser.add_argument("--tag-hw-id", required=True)
     parser.add_argument("--placement", required=True, help="A/B/tag positions and experimental setup")
@@ -155,8 +169,14 @@ def main():
         parser.error("use distinct ports and 0..2147483647 rounds")
     import serial
 
-    config_bytes = (ROOT / "configs" / "default.json").read_bytes()
-    config = json.loads(config_bytes)
+    config = json.loads((ROOT / "configs" / "default.json").read_bytes())
+    try:
+        if args.sync_channels is not None:
+            config["sync_channels"] = [int(ch) for ch in args.sync_channels.split(",")]
+        channel_arrays(config["channels"], config["prefix"], config["offset_mhz"], config["sync_channels"])
+    except ValueError as exc:
+        parser.error(str(exc))
+    config_bytes = json.dumps(config, sort_keys=True, separators=(",", ":")).encode("utf-8")
     version = json.loads((ROOT / "version.json").read_text(encoding="utf-8"))
     firmware_hash = hashlib.sha256(args.firmware.read_bytes()).hexdigest()
     session_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex[:12]

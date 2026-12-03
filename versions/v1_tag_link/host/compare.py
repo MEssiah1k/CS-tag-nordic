@@ -1,5 +1,6 @@
 """Compare ordered OFF / ON / OFF V1 sessions captured at one placement."""
 import argparse
+from collections import defaultdict
 import json
 from pathlib import Path
 from statistics import median
@@ -7,6 +8,22 @@ from statistics import median
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def mode0_by_channel(reports):
+    observations = defaultdict(list)
+    for report in reports:
+        for role, samples in report.get("mode0", {}).items():
+            for sample in samples:
+                observations[role, sample["channel"]].append(sample)
+    summary = {}
+    for (role, channel), samples in sorted(observations.items()):
+        matched = [sample for sample in samples if sample["aa"] == 0]
+        rssi = [sample["rssi_dbm"] for sample in matched if sample["rssi_dbm"] is not None]
+        summary.setdefault(role, {})[str(channel)] = dict(
+            nominal_mhz=samples[0]["nominal_mhz"], reported=len(samples), aa_ok=len(matched),
+            rssi_samples=len(rssi), median_rssi_dbm=median(rssi) if rssi else None)
+    return summary
 
 
 def compare(folders):
@@ -41,7 +58,7 @@ def compare(folders):
         phases.append(dict(session_id=session["session_id"], tag_state=session["tag_state"],
                            state=session["state"], attempted=len(reports), completed=len(valid),
                            completion_fraction=len(valid) / len(reports) if reports else None,
-                           directions=directions))
+                           mode0_by_channel=mode0_by_channel(reports), directions=directions))
     return dict(evidence_status="pending_rf_validation", phases=phases)
 
 
