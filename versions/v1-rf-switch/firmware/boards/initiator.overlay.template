@@ -1,0 +1,11 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	cs_antenna_switch: cs-antenna-config {
+		compatible = "nordic,bt-cs-antenna-switch";
+		status = "okay";
+		multiplexing-mode = <1>;
+		/* Logical 0 selects the through path. Logical 1 selects attenuation. */
+		ant-gpios = <&GPIO_CONTROLLER GPIO_PIN GPIO_POLARITY>;
+	};
+};

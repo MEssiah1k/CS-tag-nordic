@@ -12,4 +12,4 @@ A 是 Initiator，B 是 Reflector。以 Mode-0 第一步为例，原 V1 的 A、
 
 两版每轮都是 3 步 Mode-0 加 20 步 Mode-2。对比接收质量时，用两版频率完全相同的后 17 个 Mode-2 点。V1-mod 改的是同步信号的接收路径，AGC 仍由控制器管理。带 tag 后能否同步、Mode-2 的接收是否改善，均待实测。
 
-[原 V1 默认配置](../v1_tag_link/configs/default.json) · [当前 V1-mod 默认配置](configs/default.json)
+[原 V1 默认配置](../v1/configs/default.json) · [当前 V1-mod 默认配置](configs/default.json)

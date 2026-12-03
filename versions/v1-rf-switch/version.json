@@ -1,0 +1,8 @@
+{
+  "version_id": "v1-rf-switch",
+  "revision": "0.1.0",
+  "parent": "v1_tag_link 0.2.0",
+  "parent_commit": "d771ffc",
+  "sdk": "NCS v3.1.0",
+  "data_schema_version": 1
+}

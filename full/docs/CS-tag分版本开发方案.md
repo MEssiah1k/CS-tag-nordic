@@ -171,7 +171,7 @@ D:\cs-test-mode\
 │     ├─ CS-tag测距与定位数学原理.md
 │     └─ CS-tag分版本开发方案.md       本文
 ├─ versions\
-│  ├─ v1_tag_link\
+│  ├─ v1\
 │  │  ├─ firmware\                   A/B 共用的单天线固件源码
 │  │  ├─ host\                       配置、持续采集、链路验收
 │  │  ├─ configs\                    默认 +1 MHz 配置
@@ -291,7 +291,7 @@ $py = 'D:\cs-test-mode\ncs\toolchains\b8b84efebd\opt\bin\python.exe'
 & $py D:\cs-test-mode\full\host\experiment.py --offsets 1 --repeat 20 --channels 20 --prefix 3 --output D:\cs-test-mode\full\captures
 ```
 
-这只是现有工具的有限轮数调试入口，会保存到现有工程。正式 V1 工具应从 `versions\v1_tag_link` 运行并写入自己的 captures，不以该命令代替版本隔离。
+这只是现有工具的有限轮数调试入口，会保存到现有工程。正式 V1 工具应从 `versions\v1` 运行并写入自己的 captures，不以该命令代替版本隔离。
 
 ### 6.3 采集状态机
 

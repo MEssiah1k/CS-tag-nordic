@@ -8,7 +8,7 @@
     "path": "bin/zephyr.elf"
   },
   {
-    "sha256": "28255b5735950fef1cd6ba07ef532860965448c1d7f45985ec907dd15cfcf260",
+    "sha256": "6b7596ebeaa975b77f482c32e5d63b1aa6e21c7de84ff17e113a0a328eba7114",
     "path": "build.ps1"
   },
   {
@@ -20,7 +20,7 @@
     "path": "docs/CS-tag测距与定位数学原理.md"
   },
   {
-    "sha256": "b5987fe05f94e6e25334112fa124fdf31d81b4117a7681b9745e6e207a27f6ac",
+    "sha256": "66a83c512a5630b644ee4e19f8aa13711fe337e21f3beb0683d821f2a96b4453",
     "path": "docs/CS-tag分版本开发方案.md"
   },
   {
