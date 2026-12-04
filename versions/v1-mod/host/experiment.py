@@ -1,4 +1,4 @@
-"""Capture V1-mod with all Steps shifted by +1 MHz from A to B."""
+"""Capture V1-mod with all Steps shifted by +3 MHz from A to B."""
 import argparse
 from contextlib import ExitStack
 from datetime import datetime, timezone
@@ -74,12 +74,15 @@ def configure(folder, ports, config):
         replies = exchange(path, ports, pair, response="CONFIG" if index in (0, len(commands) - 1) else "ACK")
         if any("ERROR" in text or "HELP" in text for text in replies.values()):
             raise RuntimeError(f"configuration rejected: {pair}")
-        if index == 0 and any(operations(text, "CONFIG")[-1].get("profile") != PROFILE
-                              for text in replies.values()):
-            raise RuntimeError("both DKs must run the V1-mod firmware")
+        if index == 0:
+            for role, text in replies.items():
+                declared = operations(text, "CONFIG")[-1]
+                if declared.get("profile") != PROFILE or declared.get("pair_offset_mhz") != OFFSET_MHZ:
+                    raise RuntimeError(f"{role}: flash V1-mod +{OFFSET_MHZ} MHz firmware before capture")
     effective_config = {}
     for index, role in enumerate(ROLES):
-        expected = dict(endpoint_config(index, arrays[index]), nonce=config["nonce"],
+        expected = dict(endpoint_config(index, arrays[index], OFFSET_MHZ),
+                        nonce=config["nonce"], pair_offset_mhz=OFFSET_MHZ,
                         n_ap=1, antenna="A1_B1", mode0=3, main=2)
         effective = operations(replies[role], "CONFIG")
         if len(effective) != 1 or any(effective[0].get(key) != value for key, value in expected.items()):
@@ -160,7 +163,7 @@ def main():
     parser.add_argument("--reflector-serial", default="001057733221")
     parser.add_argument("--rounds", type=int, default=0, help="0 runs until Ctrl+C")
     parser.add_argument("--sync-channels", metavar="CH1,CH2,CH3",
-                        help="set A's three Mode-0 channels; B is automatically shifted by +1 MHz")
+                        help=f"set A's three Mode-0 channels; B is automatically shifted by +{OFFSET_MHZ} MHz")
     parser.add_argument("--tag-state", required=True, choices=("off", "on", "unknown"))
     parser.add_argument("--tag-hw-id", required=True)
     parser.add_argument("--placement", required=True, help="A/B/tag positions and experimental setup")
@@ -176,8 +179,9 @@ def main():
     try:
         if args.sync_channels is not None:
             config["sync_channels"] = [int(ch) for ch in args.sync_channels.split(",")]
-        if config["prefix"] != 0 or config["offset_mhz"] != OFFSET_MHZ:
-            raise ValueError("V1-mod uses a fixed +1 MHz offset and no co-channel Steps")
+        if (config["prefix"] != 0 or config["offset_mhz"] != OFFSET_MHZ
+                or config["tag_shift_hz"] != OFFSET_MHZ * 1_000_000):
+            raise ValueError(f"V1-mod uses a fixed +{OFFSET_MHZ} MHz offset in every Step")
         channel_arrays(config["channels"], config["sync_channels"])
     except ValueError as exc:
         parser.error(str(exc))

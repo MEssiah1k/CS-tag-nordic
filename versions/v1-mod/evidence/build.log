@@ -1,12 +1,14 @@
-[1/7] Building C object CMakeFiles/app.dir/src/main.c.obj
-[2/7] Linking C static library app\libapp.a
-[3/7] Linking C executable zephyr\zephyr_pre0.elf
-[4/7] Generating linker.cmd
-[5/7] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
-[6/7] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
-[7/7] Linking C executable zephyr\zephyr.elf
+[1/10] Generating ../../zephyr/include/generated/zephyr_commit.h
+[2/8] Building C object CMakeFiles/app.dir/src/main.c.obj
+[3/8] Linking C static library app\libapp.a
+[4/8] Linking C executable zephyr\zephyr_pre0.elf
+[5/8] Generating linker.cmd
+[6/8] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[7/8] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[8/8] Linking C executable zephyr\zephyr.elf
 Memory region         Used Size  Region Size  %age Used
-           FLASH:      217104 B      1428 KB     14.85%
+           FLASH:      217172 B      1428 KB     14.85%
+
              RAM:       50432 B       188 KB     26.20%
 
         IDT_LIST:          0 GB        32 KB      0.00%

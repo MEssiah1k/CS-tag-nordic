@@ -1,11 +1,11 @@
 [
   {
     "path": "bin/merged.hex",
-    "sha256": "1cc2b481f25f6c6c8925e495e0ac2ffe6ce032b4b0fb78eca4b3e62aa49cec2a"
+    "sha256": "ce7dbf97818d34bf4dbcb51119d226cf0ddae8849a0bbdacf13c4474ac2e704a"
   },
   {
     "path": "bin/zephyr.elf",
-    "sha256": "a1fd705ee617e1832747f233a23b8a1dd3afbcfb12e2831f4744cd166d6b6d3d"
+    "sha256": "f6c550dfced5a9565c4e6cd8d5f78a2578e3198324e4c3461daec0c132e1a3a7"
   },
   {
     "path": "build.ps1",
@@ -13,19 +13,19 @@
   },
   {
     "path": "configs/default.json",
-    "sha256": "632fe6a1b9e2a9389d9cd5a4a6391aefd2f914ffdd4dbe547cb264694e1af505"
+    "sha256": "8d340d599067401b578c0a4cfeb0fb4a16c4f62e4d709cea69978add52a2f756"
   },
   {
     "path": "evidence/build.log",
-    "sha256": "ce169ce76f6e4c2474c9dcfefa6419065fe0e8a3e09e0de747aadae5de4ec85c"
+    "sha256": "8701b742a2118ce726417a9488290324a08cde3e81c6014d44f6cc19b808bc97"
   },
   {
     "path": "evidence/host-tests.log",
-    "sha256": "43bbff9bfed70d77694d8a485af493bc4dbfd493c3b0cbc2b4fdf3d7bc464d8d"
+    "sha256": "d8bed515626db1a704d9f152a231ea130973bf0a50c18d5440b19a6585400385"
   },
   {
     "path": "evidence/verification.json",
-    "sha256": "791e6564077e414100f5e2ec23718991ceb545fcd517bf93d68e653d0071c6c7"
+    "sha256": "8814a0c1be76996fd84caf35f132cc69f8eb40d8bf52b2e5aeb9d7a68d23fc7d"
   },
   {
     "path": "firmware/CMakeLists.txt",
@@ -37,7 +37,7 @@
   },
   {
     "path": "firmware/src/main.c",
-    "sha256": "6a616e00a42c908145f99b5a51a3996f7d8a94fa7ea6ddc3985055431881bd86"
+    "sha256": "4fb0108c733a26e3f08cd5ccabc3387e2a7faa78174cd49dae3b08537dc21c8e"
   },
   {
     "path": "flash.ps1",
@@ -49,15 +49,15 @@
   },
   {
     "path": "host/cs_data.py",
-    "sha256": "24a8a36cad2417ba65a31d08ccd2f1cf2d8007da8a15df5e22b8c3c4333ffce8"
+    "sha256": "88e7bc305da44a29363b74a4263124b1d9aca9e08242a91aabb7702a81b46044"
   },
   {
     "path": "host/experiment.py",
-    "sha256": "7e07b6317ab78d04ca0ecf50232184f5fa168e1adcc6e1d9f97448a7e9dd5f0f"
+    "sha256": "90966e7eb3a2130d8d5d5f9ad2d166e97a508a7c640d75e5ed2b2d43145a9ce9"
   },
   {
     "path": "host/replay.py",
-    "sha256": "642a86180e46d8e7592e61d0e05563054539360b32710f1c4e53c3ea795141ec"
+    "sha256": "f7839d42fa60775feaaa1a5f0c9975b04de1d37174557189dc1ff2475fc36a01"
   },
   {
     "path": "host/requirements.txt",
@@ -69,7 +69,7 @@
   },
   {
     "path": "host/test_v1_mod.py",
-    "sha256": "a42d0ea63a476104a0f64a39f2f1ddf6b46198994b20d01ff4e8e814dcd42ff5"
+    "sha256": "340e4169dbde9f73eca7f480c2cbbcf5a24bc4fe2fb129176ec9823050e30db7"
   },
   {
     "path": "LICENSE",
@@ -77,14 +77,14 @@
   },
   {
     "path": "README.md",
-    "sha256": "42919fc3b298ea28e340eb1b95fae583d22f056ece687043bf029e4899eb29c1"
+    "sha256": "5ff613684cfe195a4e215015012dd0020326864a9fbf3e6be0ed5022cc065784"
   },
   {
     "path": "V1-mod-0.2.0实验与交接说明.md",
-    "sha256": "95cb93aa4e6e955b5136ef7d2408f5a99e5224ea484f7613a131de14b0719110"
+    "sha256": "0262adf046e72386ec2b242160a8339eb3de22b49656c0df8bab55d74760082b"
   },
   {
     "path": "version.json",
-    "sha256": "7f693edcc5ee2708b1b99da434ad312caa3b455509190cdfb25618a5fa150d52"
+    "sha256": "ffaa535c21322a177c0bb945531add4c935bec2cc284d60b8203127292b230f5"
   }
 ]

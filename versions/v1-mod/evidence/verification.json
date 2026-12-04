@@ -1,7 +1,7 @@
 {
   "version_id": "v1-mod",
-  "revision": "0.2.0",
-  "date": "2026-12-03",
+  "revision": "0.3.0",
+  "date": "2026-12-04",
   "build": {
     "status": "passed",
     "board": "nrf54l15dk/nrf54l15/cpuapp",
@@ -9,12 +9,23 @@
     "log": "evidence/build.log"
   },
   "host_tests": {
-    "passed": 14,
-    "scope": "Synthetic UART replay, full channel plan, overlap and stale round rejection, NO_CS_SYNC retention, incomplete-round handling and raw PCT decoding",
+    "passed": 15,
+    "scope": "Synthetic UART replay, all 23 pairs at +3 MHz, Mode-0 cross-step offsets, tuning limits, old firmware rejection, +1 MHz replay, stale round rejection, NO_CS_SYNC retention and raw PCT decoding",
     "log": "evidence/host-tests.log"
   },
+  "historical_uart_replay": {
+    "offset_mhz": 1,
+    "rounds_matched_0_2_0_replay": 6,
+    "completed": 3,
+    "incomplete": 3
+  },
+  "artifacts": {
+    "intel_hex_checksum_records_verified": 13579,
+    "hex_and_elf_match_build_output": true
+  },
   "hardware": {
-    "release_0_2_0_flash": "pending",
+    "supported_devices_detected_by_nrfutil": 0,
+    "release_0_3_0_flash": "pending",
     "bidirectional_shifted_mode0_sync": "pending",
     "tag_off_on_off": "pending",
     "mode2_receive_improvement": "unverified"

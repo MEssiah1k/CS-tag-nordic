@@ -4,6 +4,7 @@ test_frame_truncation (test_cs_data.DecodeTests.test_frame_truncation) ... ok
 test_hex_tokens_keep_leading_zeros (test_cs_data.DecodeTests.test_hex_tokens_keep_leading_zeros) ... ok
 test_quality_and_extension_preserved (test_cs_data.DecodeTests.test_quality_and_extension_preserved) ... ok
 test_signed_iq_extremes (test_cs_data.DecodeTests.test_signed_iq_extremes) ... ok
+test_capture_rejects_old_firmware_before_changing_roles (test_v1_mod.FullShiftTests.test_capture_rejects_old_firmware_before_changing_roles) ... ok
 test_checks_base_and_shifted_tuning_limits (test_v1_mod.FullShiftTests.test_checks_base_and_shifted_tuning_limits) ... ok
 test_default_plan_is_shifted_in_every_step (test_v1_mod.FullShiftTests.test_default_plan_is_shifted_in_every_step) ... ok
 test_off_on_off_rejects_an_empty_session (test_v1_mod.FullShiftTests.test_off_on_off_rejects_an_empty_session) ... ok
@@ -14,6 +15,6 @@ test_sync_abort_keeps_controller_evidence_and_idle_state (test_v1_mod.FullShiftT
 test_sync_can_succeed_before_later_abort (test_v1_mod.FullShiftTests.test_sync_can_succeed_before_later_abort) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.265s
+Ran 15 tests in 0.387s
 
 OK

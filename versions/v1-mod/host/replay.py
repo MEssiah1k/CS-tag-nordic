@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-from cs_data import OFFSET_MHZ, channel_arrays, decode_capture, endpoint_config, fields, verify_pair
+from cs_data import channel_arrays, decode_capture, endpoint_config, fields, verify_pair
 
 ROLES = ("initiator", "reflector")
 
@@ -38,9 +38,10 @@ def analyze(folder, config, output, transport_error=None):
     sides, steps, tones, idle = {}, [], [], {}
     run = config["round_id"]
     count, sync = (config[key] for key in ("channels", "sync_channels"))
-    if config["offset_mhz"] != OFFSET_MHZ or config["prefix"] != 0:
-        raise ValueError("V1-mod capture must request a full +1 MHz offset")
-    a_plan, b_plan = channel_arrays(count, sync)
+    offset_mhz = config["offset_mhz"]
+    if config["prefix"] != 0:
+        raise ValueError("V1-mod capture must request the offset in every Step")
+    a_plan, b_plan = channel_arrays(count, sync, offset_mhz)
     sync_overlap = sorted(set(a_plan[:3]).intersection(b_plan[:3]))
     expected_pairs = list(zip(a_plan[:3] + a_plan, b_plan[:3] + b_plan))
     mode0 = {role: [] for role in ROLES}
@@ -57,7 +58,8 @@ def analyze(folder, config, output, transport_error=None):
             side, binaries = decode_capture(text)
             sides[role] = side
             controller[role] = side["results"]
-            expected = dict(endpoint_config(role_index, plan), run=run, nonce=config["nonce"], overflow=0)
+            expected = dict(endpoint_config(role_index, plan, offset_mhz),
+                            run=run, nonce=config["nonce"], overflow=0)
             if (all(side["config"].get(key) == value for key, value in expected.items())
                     and side["operations"]["START_RETURN"] == [{"run": run, "err": 0}]):
                 sync_captures.add(role)
@@ -95,7 +97,7 @@ def analyze(folder, config, output, transport_error=None):
             errors.append(f"{role}: {exc}")
     if all(role in sides for role in ROLES):
         try:
-            errors.extend(verify_pair(*(sides[role] for role in ROLES), count, sync))
+            errors.extend(verify_pair(*(sides[role] for role in ROLES), count, sync, offset_mhz))
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(f"paired capture metadata: {exc}")
         step_pairs = zip(*(sides[role]["steps"] for role in ROLES))
@@ -127,7 +129,7 @@ def analyze(folder, config, output, transport_error=None):
     if not errors:
         for role, direction in zip(ROLES, ("B_to_A", "A_to_B")):
             samples = [row for row in tones if row["role"] == role
-                       and row.get("delta_hz") == OFFSET_MHZ * 1_000_000
+                       and row.get("delta_hz") == offset_mhz * 1_000_000
                        and row["slot"] == 0 and row["extension"] == 0]
             usable = [row for row in samples if row["quality_ok"] and (row["i"] or row["q"])]
             report["directions"][direction] = dict(

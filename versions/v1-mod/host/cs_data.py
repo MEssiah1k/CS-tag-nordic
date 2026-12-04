@@ -8,17 +8,21 @@ import re
 import zlib
 
 PROFILE = "v1-mod"
-OFFSET_MHZ = 1
+OFFSET_MHZ = 3
 
 
-def channel_arrays(channels, sync_channels):
+def channel_arrays(channels, sync_channels, offset_mhz=OFFSET_MHZ):
+    if offset_mhz not in (1, OFFSET_MHZ):
+        raise ValueError("expected a +3 MHz plan or a historical +1 MHz plan")
     sync = tuple(sync_channels)
     if len(sync) != 3 or any(type(ch) is not int for ch in sync) or len(set(sync)) != 3:
         raise ValueError("sync_channels must contain three distinct CS channel indices")
-    if not 15 <= channels <= 35:
-        raise ValueError("expected 15..35 channels")
+    # The final base index is 39 + channels; the shifted index must be at most 76.
+    max_channels = min(35, 76 - 39 - offset_mhz)
+    if not 15 <= channels <= max_channels:
+        raise ValueError(f"expected 15..{max_channels} channels for +{offset_mhz} MHz")
     a = sync + tuple(range(43, 40 + channels))
-    b = tuple(ch + OFFSET_MHZ for ch in a)
+    b = tuple(ch + offset_mhz for ch in a)
     for array in (a, b):
         if any(not 2 <= ch <= 76 or 23 <= ch <= 25 for ch in array):
             raise ValueError("channel array contains a reserved or out-of-range CS channel")
@@ -27,8 +31,8 @@ def channel_arrays(channels, sync_channels):
     return a, b
 
 
-def endpoint_config(role, array):
-    return dict(profile=PROFILE, role=role, offset=role * OFFSET_MHZ,
+def endpoint_config(role, array, offset_mhz):
+    return dict(profile=PROFILE, role=role, offset=role * offset_mhz,
                 channels=len(array), prefix=0, sync=",".join(map(str, array[:3])))
 
 
@@ -161,17 +165,17 @@ def decode_capture(text):
                             ("START_RETURN", "WAIT_RESULT", "STOP_RETURN", "WAIT_END")}), binaries
 
 
-def verify_pair(a, b, channels, sync_channels):
+def verify_pair(a, b, channels, sync_channels, offset_mhz):
     errors = []
     ca, cb = a["config"], b["config"]
-    expected_a, expected_b = channel_arrays(channels, sync_channels)
+    expected_a, expected_b = channel_arrays(channels, sync_channels, offset_mhz)
     if ca["role"] != 0 or cb["role"] != 1:
         errors.append("roles")
     for key in ("run", "nonce"):
         if ca[key] != cb[key]:
             errors.append("paired_" + key)
     for role, (config, array) in enumerate(((ca, expected_a), (cb, expected_b))):
-        expected = endpoint_config(role, array)
+        expected = endpoint_config(role, array, offset_mhz)
         if config.get("sync") != expected.pop("sync"):
             errors.append("effective_sync_channels")
         if any(config.get(key) != value for key, value in expected.items()) or config["overflow"]:

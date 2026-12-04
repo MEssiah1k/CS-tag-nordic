@@ -14,14 +14,14 @@
 #include <string.h>
 #include <errno.h>
 
-#define MAX_CHANNELS 35
+#define MAX_CHANNELS 34
 #define MODE0_STEPS 3
-#define REFLECTOR_OFFSET_MHZ 1
+#define REFLECTOR_OFFSET_MHZ 3
 #define MAX_EVENTS 8
 #define RAW_CAPACITY 4096
 static uint8_t role, count = 20;
 static uint16_t nonce = 0x1234;
-static uint8_t sync_base[MODE0_STEPS] = {30, 32, 34};
+static uint8_t sync_base[MODE0_STEPS] = {19, 26, 33};
 static uint8_t channels[MAX_CHANNELS];
 static unsigned int run_id;
 static bool active, saved, recover;
@@ -71,9 +71,9 @@ static void show(void)
 	printk("CONFIG role=%u offset=%d channels=%u prefix=0 nonce=%u sync=%u,%u,%u "
 	       "mode0=3 main=2 sub=255 n_ap=1 antenna=A1_B1 phy=1 "
 	       "t_ip1=145 t_ip2=145 t_fcs=150 t_pm=40 t_sw=0 "
-	       "subevent_us=5000 override=33 no_acl=1 profile=v1-mod\n",
+	       "subevent_us=5000 override=33 no_acl=1 pair_offset_mhz=%d profile=v1-mod\n",
 	       role, role ? REFLECTOR_OFFSET_MHZ : 0, count, nonce, channels[0],
-	       channels[1], channels[2]);
+	       channels[1], channels[2], REFLECTOR_OFFSET_MHZ);
 	printk("CHANNELS");
 	for (unsigned int j = 0; j < count; j++) {
 		printk(" %u", channels[j]);
@@ -413,7 +413,7 @@ int main(void)
 			}
 			printk("%s %s=%ld\n", ok ? "ACK" : "ERROR invalid", line, value);
 		} else {
-			printk("HELP role initiator|reflector; channels <15..35>; "
+			printk("HELP role initiator|reflector; channels <15..34>; "
 			       "sync-base <ch1,ch2,ch3>; nonce <0..65535>; "
 			       "run [id]; show; dump; stop\n");
 		}
